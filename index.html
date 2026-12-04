@@ -20,7 +20,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261205" />
+  <link rel="stylesheet" href="styles.css?v=20261205b" />
 </head>
 <body>
   <a href="#work" class="skip-link">Skip to work feed</a>
@@ -79,7 +79,7 @@
       <div class="hero-stage">
         <div class="hero-figure-wrap" id="hero-figure-wrap">
           <img
-            src="assets/hero-nimbus.gif?v=20261205"
+            src="assets/hero-nimbus.gif?v=20261205b"
             alt="Fast-paced pixel art Goku flying on the Nimbus cloud"
             class="hero-figure"
             id="hero-figure"
@@ -125,24 +125,82 @@
           </div>
 
           <div class="tile-canvas canvas-video">
-            <div class="mock-window">
-              <div class="mock-bar">
-                <span class="mock-tag">WHISPER-V3 + SARVAM SAARAS</span>
-                <span class="mock-badge">EN / HINGLISH</span>
-              </div>
-              <div class="mock-wave" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <div class="mock-cards-row">
-                <div class="mock-mini-box">
-                  <span class="mock-ts">[02:15]</span>
-                  <p>Timestamp-grounded RAG via LangChain LCEL &amp; ChromaDB</p>
+            <div class="arch-board" aria-label="AI Video Assistant System Architecture">
+              <div class="arch-col">
+                <div class="arch-node">
+                  <span class="arch-kicker">INPUT</span>
+                  <strong>YouTube / Local Media</strong>
                 </div>
-                <div class="mock-mini-box">
-                  <span class="mock-ts">16kHz</span>
-                  <p>FFmpeg stream chunking + Map-Reduce PDF export</p>
+                <div class="arch-v-arrow" aria-hidden="true">&#8595;</div>
+                <div class="arch-node">
+                  <span class="arch-kicker">PREPROCESS</span>
+                  <strong>FFmpeg Stream Chunking</strong>
+                  <small>16kHz Mono MP3</small>
+                </div>
+              </div>
+
+              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+
+              <div class="arch-col">
+                <div class="arch-node arch-node-sub">
+                  <span class="arch-kicker">ENGLISH AUDIO</span>
+                  <strong>Groq Whisper v3-turbo</strong>
+                </div>
+                <div class="arch-node arch-node-sub">
+                  <span class="arch-kicker">HINGLISH AUDIO</span>
+                  <strong>Sarvam AI (saaras:v2.5)</strong>
+                </div>
+              </div>
+
+              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+
+              <div class="arch-col">
+                <div class="arch-node arch-node-accent">
+                  <span class="arch-kicker">ANALYSIS CORE</span>
+                  <strong>Timestamped Transcript &amp; LLM Analysis Pipeline</strong>
+                </div>
+              </div>
+
+              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+
+              <div class="arch-col arch-col-wide">
+                <div class="arch-node arch-node-list">
+                  <span class="arch-kicker">LLM EXECUTIVE INSIGHTS</span>
+                  <ul>
+                    <li>Title Generation</li>
+                    <li>Map-Reduce Summary</li>
+                    <li>Action Items Extraction</li>
+                    <li>Key Decisions &amp; Questions</li>
+                  </ul>
+                </div>
+                <div class="arch-node arch-node-list">
+                  <span class="arch-kicker">CHROMADB VECTOR STORE</span>
+                  <ul>
+                    <li>all-MiniLM-L6-v2 Embeddings</li>
+                    <li>Video ID &amp; Timestamp Meta</li>
+                    <li>Multi-Video Catalog</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+
+              <div class="arch-col">
+                <div class="arch-node arch-node-accent">
+                  <span class="arch-kicker">RETRIEVAL</span>
+                  <strong>Grounded RAG Engine</strong>
+                  <small>LangChain LCEL + Groq</small>
+                </div>
+                <div class="arch-v-arrow" aria-hidden="true">&#8595;</div>
+                <div class="arch-endpoints">
+                  <div class="arch-node arch-node-mini">
+                    <strong>FastAPI REST</strong>
+                    <small>:8000 / Swagger</small>
+                  </div>
+                  <div class="arch-node arch-node-mini">
+                    <strong>Streamlit UI</strong>
+                    <small>:8501 / Live App</small>
+                  </div>
                 </div>
               </div>
             </div>
@@ -595,6 +653,6 @@
     Copied <strong>sahilrawat1415@gmail.com</strong>
   </div>
 
-  <script src="script.js?v=20261205"></script>
+  <script src="script.js?v=20261205b"></script>
 </body>
 </html>

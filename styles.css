@@ -339,8 +339,8 @@ button {
   }
 
   .work-grid > .work-tile:first-child .tile-canvas {
-    aspect-ratio: 21 / 9;
-    max-height: 440px;
+    aspect-ratio: auto;
+    min-height: 360px;
   }
 }
 
@@ -473,89 +473,108 @@ button {
   transition: transform 0.55s var(--ease);
 }
 
-/* 1. Video Assistant Artwork */
+/* 1. Video Assistant Architecture Diagram */
 .canvas-video {
-  background: radial-gradient(circle at 18% 18%, #064e3b 0%, #061816 55%, #09090b 100%);
+  background:
+    radial-gradient(circle at 14% 18%, rgba(16, 185, 129, 0.24) 0%, transparent 48%),
+    radial-gradient(rgba(52, 211, 153, 0.14) 1px, transparent 1px),
+    #050b09;
+  background-size: auto, 20px 20px, auto;
 }
 
-.mock-window {
-  background: rgba(10, 14, 16, 0.85);
-  border: 1px solid rgba(52, 211, 153, 0.24);
-  border-radius: 10px;
-  padding: 18px;
+.arch-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) auto minmax(0, 1.1fr) auto minmax(0, 1.05fr) auto minmax(0, 1.35fr) auto minmax(0, 1.2fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.arch-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
-}
-
-.mock-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 8px;
+  min-width: 0;
 }
 
-.mock-tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: #a7f3d0;
-  letter-spacing: 0.06em;
-}
-
-.mock-badge {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  background: #10b981;
-  color: #022c22;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 4px;
-}
-
-.mock-wave {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  height: 44px;
-}
-
-.mock-wave span {
-  flex: 1;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #34d399, #059669);
-  height: 40%;
-}
-
-.mock-wave span:nth-child(2n) { height: 78%; opacity: 0.85; }
-.mock-wave span:nth-child(3n) { height: 100%; }
-.mock-wave span:nth-child(5n) { height: 55%; opacity: 0.7; }
-
-.mock-cards-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.mock-mini-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.arch-node {
+  background: rgba(8, 15, 13, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.28);
   border-radius: 7px;
   padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
-.mock-ts {
+.arch-node-accent {
+  background: rgba(6, 78, 59, 0.45);
+  border-color: rgba(52, 211, 153, 0.65);
+}
+
+.arch-kicker {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
   color: #34d399;
 }
 
-.mock-mini-box p {
-  margin: 4px 0 0;
-  font-size: 0.75rem;
+.arch-node strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #f4f4f5;
+}
+
+.arch-node small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #a7f3d0;
+}
+
+.arch-node-list ul {
+  margin: 2px 0 0;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.69rem;
+  line-height: 1.35;
   color: #d4d4d8;
-  line-height: 1.4;
+}
+
+.arch-node-list li::marker {
+  color: #34d399;
+}
+
+.arch-endpoints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.arch-node-mini {
+  padding: 8px 9px;
+}
+
+.arch-node-mini strong {
+  font-size: 0.72rem;
+}
+
+.arch-node-mini small {
+  font-size: 0.59rem;
+}
+
+.arch-h-arrow,
+.arch-v-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #34d399;
+  text-align: center;
+  line-height: 1;
 }
 
 /* 2. Research Agent Artwork */
@@ -1419,7 +1438,20 @@ button {
    Responsive Breakpoints
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
+  .arch-board {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .arch-h-arrow {
+    transform: rotate(90deg);
+  }
+
+  .canvas-video {
+    aspect-ratio: auto;
+  }
+
   .featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -1463,8 +1495,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .mock-cards-row,
-  .ipl-head {
+  .ipl-head,
+  .arch-endpoints {
     grid-template-columns: 1fr;
   }
 
