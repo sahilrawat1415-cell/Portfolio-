@@ -1,52 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/03ba7d0d1b.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil Rawat — Portfolio 2026</title>
+  <meta
+    name="description"
+    content="Portfolio of Sahil Rawat — Generative AI, Multi-Agent RAG Systems, Machine Learning, and Full-Stack Python Engineering."
+  />
+  <meta property="og:title" content="Sahil Rawat — Portfolio 2026" />
+  <meta
+    property="og:description"
+    content="Autonomous GenAI pipelines, multilingual RAG systems, PyTorch transformers, and deployed ML applications."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    
-    <header>
-        <div class="logo">My Portfolio</div>
-        <nav>
-            <a href="index.html" class="nav-link active">Home</a>
-            <a href="about.html" class="nav-link">About</a>
-            <a href="projects.html" class="nav-link">Projects</a>
-            <a href="contact.html" class="nav-link">Contact</a>
+  <a href="#work" class="skip-link">Skip to work feed</a>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#top" class="monogram" aria-label="Sahil Rawat Home">S</a>
+      </div>
+
+      <div class="topbar-right-split">
+        <a href="#top" class="topbar-name">Sahil Rawat</a>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#work">Work</a>
+          <a href="#focus">Focus</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#facts">Profile</a>
+          <a href="#contact">Let's Connect</a>
         </nav>
-        
-        <!-- Mobile Dropdown (Optional, can be hidden on desktop via CSS if needed, or kept as alternative) -->
-        <div class="dropdown">
-            <button class="btn"><i class="fa-solid fa-light fa-house fa-2x"></i></button>
-            <div class="dropdown-content">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="projects.html">Projects</a>
-                <a href="contact.html">Contact</a>
+
+        <div class="topbar-end">
+          <span class="status-eyes" title="Building AI &amp; ML Systems" aria-hidden="true">
+            <span class="eye"><span class="pupil"></span></span>
+            <span class="eye"><span class="pupil"></span></span>
+          </span>
+
+          <button
+            type="button"
+            class="mobile-trigger"
+            id="mobile-trigger"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#work">Work</a>
+      <a href="#focus">Focus</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#facts">Profile</a>
+      <a href="#contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-stage">
+        <div class="hero-figure-wrap" id="hero-figure-wrap">
+          <img
+            src="assets/hero-nimbus.gif"
+            alt="Fast-paced pixel art Goku flying on the Nimbus cloud"
+            class="hero-figure"
+            id="hero-figure"
+          />
+        </div>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="hero-bottom-left">
+          <a href="#work" class="feed-cue">Feed <span aria-hidden="true">&#8595;</span></a>
+        </div>
+        <div class="hero-bottom-right">
+          <span class="hero-year">2026</span>
+          <h1 class="hero-word">Portfolio</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Editorial Work Feed -->
+    <section class="work-section" id="work" aria-label="Featured Projects">
+      <div class="work-grid">
+        <!-- 01: AI Video & Meeting Assistant -->
+        <article
+          class="work-tile"
+          data-project="ai-video"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect AI Video and Meeting Assistant case study"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-emerald" aria-hidden="true"></span>
+                LIVE APP &bull; CASE STUDY
+              </div>
+              <h2 class="tile-title">AI Video &amp; Meeting Assistant</h2>
+              <p class="tile-sub">Multilingual RAG &bull; Groq &amp; Sarvam AI</p>
             </div>
+            <div class="tile-quick-links">
+              <a href="https://ai-video-summary.streamlit.app/" target="_blank" rel="noopener noreferrer" class="tile-pill tile-pill-live">Live &#8599;</a>
+              <a href="https://github.com/sahilrawat1415-cell/AI-Video-Assistant-" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-video">
+            <div class="mock-window">
+              <div class="mock-bar">
+                <span class="mock-tag">WHISPER-V3 + SARVAM SAARAS</span>
+                <span class="mock-badge">EN / HINGLISH</span>
+              </div>
+              <div class="mock-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="mock-cards-row">
+                <div class="mock-mini-box">
+                  <span class="mock-ts">[02:15]</span>
+                  <p>Timestamp-grounded RAG via LangChain LCEL &amp; ChromaDB</p>
+                </div>
+                <div class="mock-mini-box">
+                  <span class="mock-ts">16kHz</span>
+                  <p>FFmpeg stream chunking + Map-Reduce PDF export</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02: Autonomous Multi-Agent Research System -->
+        <article
+          class="work-tile"
+          data-project="research-agent"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Autonomous Multi-Agent Research System case study"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-cobalt" aria-hidden="true"></span>
+                LIVE APP &bull; CASE STUDY
+              </div>
+              <h2 class="tile-title">Multi-Agent Research System</h2>
+              <p class="tile-sub">4-Agent LLM Pipeline &bull; Groq &amp; Tavily</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://research-agent-jddqunjm6vwgovlrhxtxak.streamlit.app/" target="_blank" rel="noopener noreferrer" class="tile-pill tile-pill-live">Live &#8599;</a>
+              <a href="https://github.com/sahilrawat1415-cell/Research-Agent" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-research">
+            <div class="agent-flow">
+              <div class="agent-node"><span>01</span>Search</div>
+              <div class="agent-arrow">&#8594;</div>
+              <div class="agent-node"><span>02</span>Reader</div>
+              <div class="agent-arrow">&#8594;</div>
+              <div class="agent-node"><span>03</span>Writer</div>
+              <div class="agent-arrow">&#8594;</div>
+              <div class="agent-node agent-node-judge"><span>04</span>Critic</div>
+            </div>
+            <div class="critic-score-card">
+              <div>
+                <span class="critic-label">LLM-AS-A-JUDGE AUDIT</span>
+                <p>Credibility, Citation Accuracy, Evidence, Depth &amp; Clarity</p>
+              </div>
+              <div class="critic-score">9.4<span>/10</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03: MovieFlix Recommender -->
+        <article
+          class="work-tile"
+          data-project="movie-rec"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect MovieFlix ML Recommendation System"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-crimson" aria-hidden="true"></span>
+                LIVE APP &bull; PINNED REPO
+              </div>
+              <h2 class="tile-title">MovieFlix Recommender</h2>
+              <p class="tile-sub">TF-IDF Cosine Similarity &bull; FastAPI &amp; TMDB</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://movie-recommendation-1-9vw6.onrender.com" target="_blank" rel="noopener noreferrer" class="tile-pill tile-pill-live">Live &#8599;</a>
+              <a href="https://github.com/sahilrawat1415-cell/Movie-Recommendation" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-movie">
+            <div class="movie-ui">
+              <div class="movie-query">
+                <span class="movie-kicker">INPUT VECTOR &bull; 10K+ FILMS</span>
+                <strong>The Dark Knight</strong>
+              </div>
+              <div class="movie-posters">
+                <div class="poster-card"><span>96%</span><small>Batman Begins</small></div>
+                <div class="poster-card"><span>91%</span><small>Inception</small></div>
+                <div class="poster-card"><span>88%</span><small>Prestige</small></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04: Spotify ML Recommender -->
+        <article
+          class="work-tile"
+          data-project="spotify-ml"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Spotify ML Recommender"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-spotify" aria-hidden="true"></span>
+                LIVE APP &bull; PINNED REPO
+              </div>
+              <h2 class="tile-title">Spotify ML Recommender</h2>
+              <p class="tile-sub">Audio Feature Clustering &bull; Flask &amp; Render</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://spotify-recommendation-using-ml.onrender.com/" target="_blank" rel="noopener noreferrer" class="tile-pill tile-pill-live">Live &#8599;</a>
+              <a href="https://github.com/sahilrawat1415-cell/Spotify-Recommendation-using-ML" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-spotify">
+            <div class="spotify-ui">
+              <div class="cluster-pill">VIBE CLUSTER #04 &bull; TOP 5 SIMILAR TRACKS</div>
+              <div class="feature-bars">
+                <div class="f-row"><span>Danceability</span><div class="f-track"><i style="width: 84%"></i></div><span>0.84</span></div>
+                <div class="f-row"><span>Energy</span><div class="f-track"><i style="width: 76%"></i></div><span>0.76</span></div>
+                <div class="f-row"><span>Valence</span><div class="f-track"><i style="width: 68%"></i></div><span>0.68</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05: Nano-GPT -->
+        <article
+          class="work-tile"
+          data-project="nano-gpt"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Nano-GPT Transformer project"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-amber" aria-hidden="true"></span>
+                PINNED REPO &bull; DEEP LEARNING
+              </div>
+              <h2 class="tile-title">Nano-GPT</h2>
+              <p class="tile-sub">Transformer From Scratch &bull; PyTorch</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://github.com/sahilrawat1415-cell/nano-gpt" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-nanogpt">
+            <div class="gpt-spec-grid">
+              <div class="gpt-metric"><strong>6</strong><span>Layers</span></div>
+              <div class="gpt-metric"><strong>6</strong><span>Attn Heads</span></div>
+              <div class="gpt-metric"><strong>384</strong><span>Embed Dim</span></div>
+              <div class="gpt-metric"><strong>256</strong><span>Block Size</span></div>
+            </div>
+            <div class="gpt-matrix" aria-hidden="true">
+              <span class="on"></span><span></span><span></span><span></span><span></span><span></span>
+              <span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span>
+              <span class="mid"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+              <span class="mid"></span><span class="mid"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+              <span class="low"></span><span class="mid"></span><span class="mid"></span><span class="on"></span><span class="on"></span><span></span>
+              <span class="low"></span><span class="low"></span><span class="mid"></span><span class="mid"></span><span class="on"></span><span class="on"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06: IPL Analytics Dashboard -->
+        <article
+          class="work-tile"
+          data-project="project-ipl"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect IPL Data Analysis Dashboard project"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-sky" aria-hidden="true"></span>
+                PINNED REPO &bull; ANALYTICS
+              </div>
+              <h2 class="tile-title">IPL Analytics Dashboard</h2>
+              <p class="tile-sub">2008–2024 Ball-by-Ball EDA &bull; Streamlit</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://github.com/sahilrawat1415-cell/projectipl" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-ipl">
+            <div class="ipl-head">
+              <div><strong>200K+</strong><span>Deliveries</span></div>
+              <div><strong>1,000+</strong><span>Matches</span></div>
+              <div><strong>600+</strong><span>Players</span></div>
+            </div>
+            <div class="ipl-bars" aria-hidden="true">
+              <div style="height: 54%"><span>PP</span></div>
+              <div style="height: 68%"><span>MID</span></div>
+              <div style="height: 94%"><span>DEATH</span></div>
+              <div style="height: 74%"><span>AVG</span></div>
+              <div style="height: 86%"><span>SR</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07: Decode Labs Internship -->
+        <article
+          class="work-tile"
+          data-project="decode-labs"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Decode Labs Data Science Internship work"
+        >
+          <div class="tile-header">
+            <div class="tile-title-block">
+              <div class="tile-kicker">
+                <span class="kicker-dot kicker-lime" aria-hidden="true"></span>
+                INTERNSHIP WORK &bull; MAY–JUN 2026
+              </div>
+              <h2 class="tile-title">Decode Labs Data Science</h2>
+              <p class="tile-sub">Fraud Detection &amp; Segmentation &bull; Scikit-learn</p>
+            </div>
+            <div class="tile-quick-links">
+              <a href="https://drive.google.com/file/d/1xqN_PWlx1Wsyj9zClXtoa0dNueoJlKJa/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="tile-pill tile-pill-live">Cert &#8599;</a>
+              <a href="https://github.com/sahilrawat1415-cell/DecodeLabs-Internship" target="_blank" rel="noopener noreferrer" class="tile-pill">GitHub &#8599;</a>
+            </div>
+          </div>
+
+          <div class="tile-canvas canvas-decode">
+            <div class="decode-card">
+              <div class="decode-top">
+                <span>ROC-AUC SCORE</span>
+                <strong>0.9765</strong>
+              </div>
+              <div class="decode-tags">
+                <span>SMOTE Balancing</span>
+                <span>Random Forest</span>
+                <span>PCA + K-Means</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Focus Section (50/50 Editorial Split) -->
+    <section class="editorial-section" id="focus">
+      <div class="split-row">
+        <div class="split-left">
+          <span class="section-marker">Focus &#8600;</span>
         </div>
-    </header>
-
-    <main>
-        <div class="card hidden">
-            <h2 class="section-title">Welcome</h2>
-            <p class="typing-text" data-text="Hi, I am Sahil Rawat, a student at Guru Gobind Singh Indraprastha University (GGSIPU) and an aspiring Data Scientist.
-
-I created this simple, HTML-only portfolio with modern CSS to showcase my work, skills, and learning path in data science. Here, you'll find my academic background, projects, and the tools and technologies I am exploring as I grow in this field.">Hi, I’m Sahil Rawat, a student at Guru Gobind Singh Indraprastha University (GGSIPU) and an aspiring Data Scientist.
-
-I created this simple, HTML-only portfolio with modern CSS to showcase my work, skills, and learning path in data science. Here, you’ll find my academic background, projects, and the tools and technologies I am exploring as I grow in this field..</p>
+        <div class="split-right">
+          <ul class="focus-list">
+            <li>Generative AI &amp; RAG</li>
+            <li>Multi-Agent Systems</li>
+            <li>Machine Learning</li>
+            <li>NLP &amp; Feature Engineering</li>
+            <li>FastAPI &amp; REST Backends</li>
+            <li>Data Analytics &amp; EDA</li>
+            <li>Cloud Deployment</li>
+          </ul>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2025 SAHIL RAWAT. ALL RIGHTS RESERVED</p>
+    <!-- Featured Credentials Strip (4-Column Visual Cards) -->
+    <section class="editorial-section" id="credentials">
+      <div class="section-marker-row">
+        <span class="section-marker">Featured &#8600;</span>
+        <span class="section-marker-muted">Verified Credentials &amp; Resume</span>
+      </div>
+
+      <div class="featured-grid">
+        <a
+          href="https://drive.google.com/file/d/1p0xrY-YctG3mGr0TT1_aUhDP9IYsQFfN/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="featured-card"
+        >
+          <div class="featured-art art-lime">
+            <span class="art-mono">PDF &bull; 2026</span>
+            <strong class="art-big">RESUME</strong>
+            <span class="art-arrow">OPEN &#8599;</span>
+          </div>
+          <h3>Full Resume</h3>
+          <p>Complete experience, technical stack, deployed projects &amp; verified links</p>
+        </a>
+
+        <a
+          href="https://drive.google.com/file/d/1xqN_PWlx1Wsyj9zClXtoa0dNueoJlKJa/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="featured-card"
+        >
+          <div class="featured-art art-cobalt">
+            <span class="art-mono">MAY–JUN 2026</span>
+            <strong class="art-big">DECODE<br />LABS</strong>
+            <span class="art-arrow">CERTIFICATE &#8599;</span>
+          </div>
+          <h3>Decode Labs Internship</h3>
+          <p>Data Science Intern &mdash; Fraud detection &amp; customer segmentation pipelines</p>
+        </a>
+
+        <a
+          href="https://drive.google.com/file/d/1RcJKBIVD-YD0blhi9mEmepAO0-kb4lPV/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="featured-card"
+        >
+          <div class="featured-art art-paper">
+            <span class="art-mono">CISCO ACADEMY</span>
+            <strong class="art-big">DATA<br />SCIENCE</strong>
+            <span class="art-arrow">CERTIFICATE &#8599;</span>
+          </div>
+          <h3>Cisco Data Science</h3>
+          <p>Verified certification in data analytics, modeling &amp; statistical foundations</p>
+        </a>
+
+        <a
+          href="https://drive.google.com/file/d/194Jsnb4Wa2ApcJ1T0jH56oC8lYDMM04v/view?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="featured-card"
+        >
+          <div class="featured-art art-violet">
+            <span class="art-mono">CISCO &amp; SKILLUP</span>
+            <strong class="art-big">PYTHON<br />CORE</strong>
+            <span class="art-arrow">CERTIFICATE &#8599;</span>
+          </div>
+          <h3>Cisco Python Programming</h3>
+          <p>Verified Python programming credential (<span class="inline-sub">plus SkillUp Web Dev</span>)</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Facts & Bio Split (50/50 Editorial Split) -->
+    <section class="editorial-section" id="facts">
+      <div class="split-row">
+        <div class="split-left">
+          <span class="section-marker">Facts &#8600;</span>
+        </div>
+        <div class="split-right facts-prose">
+          <p>
+            I build autonomous Generative AI systems, timestamp-grounded RAG pipelines, and full-stack Machine Learning web applications. My core stack spans Python, LangChain (LCEL), Groq API, Sarvam AI, ChromaDB, FastAPI, Flask, Streamlit, PyTorch, and Scikit-learn.
+          </p>
+          <p>
+            During my Data Science Internship at <strong>Decode Labs</strong> (May &ndash; June 2026), I engineered Pandas and NumPy EDA workflows at 300K+ record scale, built a SMOTE-balanced Credit Card Fraud Detection classifier achieving 0.9765 ROC-AUC, and segmented customer cohorts with PCA and K-Means.
+          </p>
+          <p>
+            Every project featured above pairs real engineering with live deployments or reproducible source code &mdash; from multi-agent LLM critique loops and multilingual audio intelligence to character-level PyTorch transformers and automated trading CLIs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Giant Handle Footer -->
+    <footer class="editorial-footer" id="contact">
+      <div class="split-row footer-connect-row">
+        <div class="split-left footer-email-col">
+          <span class="section-marker footer-kicker">Let's Connect &#8600;</span>
+          <div class="email-block">
+            <a href="mailto:sahilrawat1415@gmail.com" class="footer-email">sahilrawat1415@gmail.com</a>
+            <button
+              type="button"
+              class="copy-chip copy-email-btn"
+              data-email="sahilrawat1415@gmail.com"
+              aria-label="Copy email address"
+            >
+              Copy
+            </button>
+          </div>
+          <p class="footer-location">
+            Based in<br />
+            New Delhi, India
+          </p>
+        </div>
+
+        <div class="split-right footer-socials-col">
+          <ul class="big-social-list">
+            <li>
+              <a href="https://drive.google.com/file/d/1p0xrY-YctG3mGr0TT1_aUhDP9IYsQFfN/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <span>Resume</span>
+                <span class="social-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/sahil-r-39a68b334" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                </svg>
+                <span>LinkedIn</span>
+                <span class="social-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/sahilrawat1415-cell" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                </svg>
+                <span>GitHub</span>
+                <span class="social-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:sahilrawat1415@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email</span>
+                <span class="social-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </li>
+          </ul>
+
+          <a href="#top" class="back-top-link" aria-label="Back to top">&#8593;</a>
+        </div>
+      </div>
+
+      <div class="giant-handle" aria-hidden="true">@sahilrawat</div>
+
+      <div class="micro-bar">
+        <span>SAHIL RAWAT &bull; &copy; 2026</span>
+        <a href="https://drive.google.com/file/d/1p0xrY-YctG3mGr0TT1_aUhDP9IYsQFfN/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          OPEN TO AI / ML OPPORTUNITIES &#8594;
+        </a>
+        <span id="live-clock">NEW DELHI &bull; --:--:--</span>
+      </div>
     </footer>
-    <script src="script.js"></script>
+  </main>
 
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <span class="modal-kicker" id="modal-kicker">CASE STUDY</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close details">&times;</button>
+      </div>
+      <h2 class="modal-title" id="modal-title">Project Title</h2>
+      <p class="modal-sub" id="modal-sub">Subtitle</p>
+      <p class="modal-desc" id="modal-desc"></p>
+      <ul class="modal-bullets" id="modal-bullets"></ul>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    Copied <strong>sahilrawat1415@gmail.com</strong>
+  </div>
+
+  <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,55 +1,331 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Typing Effect
-    const typingElement = document.querySelector('.typing-text');
-    if (typingElement) {
-        const textToType = typingElement.getAttribute('data-text') || typingElement.innerText;
-        typingElement.innerText = '';
-        let charIndex = 0;
+(function () {
+  "use strict";
 
-        function type() {
-            if (charIndex < textToType.length) {
-                typingElement.innerText += textToType.charAt(charIndex);
-                charIndex++;
-                setTimeout(type, 50
+  const PROJECTS = {
+    "ai-video": {
+      kicker: "LIVE APP • CASE STUDY",
+      title: "AI Video & Meeting Assistant",
+      sub: "Multilingual RAG • Groq Whisper-v3, Sarvam AI & ChromaDB",
+      desc: "An enterprise-ready meeting and video intelligence system transcribing English and code-mixed Hinglish recordings, extracting executive insights, and enabling timestamp-grounded Retrieval-Augmented Generation Q&A.",
+      bullets: [
+        "Routes English audio to Groq Whisper-large-v3-turbo and Hinglish audio to Sarvam AI (saaras:v2.5) with segment timestamps.",
+        "Stream-segments audio via FFmpeg into lightweight 16kHz mono MP3 chunks and runs concurrent Map-Reduce LLM summarization.",
+        "Persists multi-video sessions in ChromaDB with LangChain LCEL retrieval citing exact spoken timestamps plus one-click PDF export."
+      ],
+      tags: ["Python", "LangChain LCEL", "Groq API", "Sarvam AI", "ChromaDB", "FastAPI", "Streamlit", "FFmpeg"],
+      live: "https://ai-video-summary.streamlit.app/",
+      repo: "https://github.com/sahilrawat1415-cell/AI-Video-Assistant-"
+    },
+    "research-agent": {
+      kicker: "LIVE APP • CASE STUDY",
+      title: "Autonomous Multi-Agent Research System",
+      sub: "4-Agent Orchestration • LangChain, Groq & Tavily Search",
+      desc: "End-to-end research pipeline coordinating 4 collaborative agents (Search, Reader, Writer, and Critic) to autonomously search the web, extract readable page text, synthesize structured reports, and audit factual claims.",
+      bullets: [
+        "Search & Reader agents query Tavily Search and extract clean web content with BeautifulSoup and Requests.",
+        "Automated Critic Agent (LLM-as-a-Judge) scores reports out of 10 across credibility, citation accuracy, evidence, depth, and clarity.",
+        "Resilient Groq rate-limit retry handling deployed with an interactive Streamlit stepper dashboard and Markdown export."
+      ],
+      tags: ["Python", "LangChain", "Groq LLM", "Tavily API", "BeautifulSoup", "Streamlit"],
+      live: "https://research-agent-jddqunjm6vwgovlrhxtxak.streamlit.app/",
+      repo: "https://github.com/sahilrawat1415-cell/Research-Agent"
+    },
+    "movie-rec": {
+      kicker: "LIVE APP • PINNED REPOSITORY",
+      title: "MovieFlix — ML Movie Recommendation System",
+      sub: "Content-Based Filtering • FastAPI, Scikit-learn & TMDB API",
+      desc: "Full-stack content-based recommendation engine matching user movie tastes against 10K+ movie metadata records using precomputed TF-IDF vectors and cosine similarity.",
+      bullets: [
+        "Separates ML similarity inference inside a FastAPI REST backend with Pydantic validation and CORS support.",
+        "Integrates The Movie Database (TMDB) API for dynamic poster grids, backdrops, release metadata, and trending discovery.",
+        "Deployed continuously on Render with a Netflix-inspired interactive Streamlit frontend."
+      ],
+      tags: ["Python", "FastAPI", "Scikit-learn", "TF-IDF", "TMDB API", "Streamlit", "Render"],
+      live: "https://movie-recommendation-1-9vw6.onrender.com",
+      repo: "https://github.com/sahilrawat1415-cell/Movie-Recommendation"
+    },
+    "spotify-ml": {
+      kicker: "LIVE APP • PINNED REPOSITORY",
+      title: "Spotify Track Recommender",
+      sub: "Audio Feature Clustering • Flask, Scikit-learn & Gunicorn",
+      desc: "Machine learning track discovery application grouping Spotify songs by acoustic properties such as danceability, energy, and acousticness to serve top-5 vibe-matched recommendations.",
+      bullets: [
+        "Pre-clusters track datasets in Scikit-learn based on multi-dimensional Spotify audio features.",
+        "Flask backend handles search queries, filters out seed artist duplicates, and ranks top cluster matches by popularity.",
+        "Served behind Gunicorn on Render with a dark Spotify-inspired web interface."
+      ],
+      tags: ["Python", "Flask", "Scikit-learn", "Pandas", "Gunicorn", "Render"],
+      live: "https://spotify-recommendation-using-ml.onrender.com/",
+      repo: "https://github.com/sahilrawat1415-cell/Spotify-Recommendation-using-ML"
+    },
+    "nano-gpt": {
+      kicker: "PINNED REPOSITORY • DEEP LEARNING",
+      title: "Nano-GPT — Transformer From Scratch",
+      sub: "Decoder-Only Autoregressive LLM • PyTorch",
+      desc: "From-scratch PyTorch implementation of a GPT-style decoder-only Transformer trained on character-level sequences to model causal self-attention and autoregressive text generation.",
+      bullets: [
+        "Implements 6 transformer blocks with 6 multi-head causal self-attention heads and 384-dimensional token/position embeddings.",
+        "Uses a 256-token context window with residual connections, layer normalization, and dropout regularization.",
+        "Includes both modular Python training scripts (gpt.py, train.py) and interactive Jupyter experimentation."
+      ],
+      tags: ["PyTorch", "Python", "Transformers", "Self-Attention", "Deep Learning"],
+      repo: "https://github.com/sahilrawat1415-cell/nano-gpt"
+    },
+    "project-ipl": {
+      kicker: "PINNED REPOSITORY • DATA ANALYTICS",
+      title: "IPL Data Analysis Dashboard (2008–2024)",
+      sub: "16 Seasons Cricket Intelligence • Streamlit & Pandas",
+      desc: "Interactive cricket analytics dashboard extracting phase-wise, venue, and head-to-head player insights across 16 IPL seasons covering 1,000+ matches, 600+ players, and 200,000+ ball-by-ball deliveries.",
+      bullets: [
+        "Breaks down scoring dynamics across Powerplay, Middle, and Death overs alongside boundary and dot-ball ratios.",
+        "Compares batsmen and bowlers head-to-head with Strike Rate vs Consistency bubble visualizations.",
+        "Provides venue scoring patterns, toss-impact analysis, and cleaned CSV exports."
+      ],
+      tags: ["Python", "Streamlit", "Pandas", "Matplotlib", "EDA"],
+      repo: "https://github.com/sahilrawat1415-cell/projectipl"
+    },
+    "decode-labs": {
+      kicker: "INTERNSHIP WORK • MAY–JUN 2026",
+      title: "Decode Labs — Data Science Internship",
+      sub: "Fraud Detection & Customer Segmentation • Scikit-learn",
+      desc: "Applied machine learning and exploratory data analysis deliverables completed during a remote Data Science internship at Decode Labs (Govt. Registered Enterprise).",
+      bullets: [
+        "Built a SMOTE-balanced Credit Card Fraud Detection classifier (Logistic Regression 0.9765 ROC-AUC + Random Forest).",
+        "Engineered Customer Personality Segmentation pipelines with StandardScaler, PCA dimensionality reduction, and K-Means clustering.",
+        "Automated EDA and reporting workflows using Pandas, NumPy, and reusable Python scripts."
+      ],
+      tags: ["Python", "Scikit-learn", "SMOTE", "PCA", "K-Means", "Pandas", "NumPy"],
+      cert: "https://drive.google.com/file/d/1xqN_PWlx1Wsyj9zClXtoa0dNueoJlKJa/view?usp=drive_link",
+      repo: "https://github.com/sahilrawat1415-cell/DecodeLabs-Internship"
+    }
+  };
 
-                );
-            }
-        }
-        type();
+  // 1. Mobile Navigation Drawer
+  const mobileTrigger = document.getElementById("mobile-trigger");
+  const mobileDrawer = document.getElementById("mobile-drawer");
+
+  function closeDrawer() {
+    if (!mobileTrigger || !mobileDrawer) return;
+    mobileDrawer.hidden = true;
+    mobileTrigger.setAttribute("aria-expanded", "false");
+  }
+
+  if (mobileTrigger && mobileDrawer) {
+    mobileTrigger.addEventListener("click", function () {
+      const open = !mobileDrawer.hidden;
+      mobileDrawer.hidden = open;
+      mobileTrigger.setAttribute("aria-expanded", String(!open));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeDrawer);
+    });
+  }
+
+  // 2. Subtle Eye Pupil Tracking
+  const pupils = document.querySelectorAll(".pupil");
+  if (pupils.length && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.addEventListener("mousemove", function (event) {
+      const x = ((event.clientX / window.innerWidth) - 0.5) * 3;
+      const y = ((event.clientY / window.innerHeight) - 0.5) * 4;
+      pupils.forEach(function (pupil) {
+        pupil.style.transform = "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px)";
+      });
+    });
+  }
+
+  // 3. Project Case Study Modal
+  const modal = document.getElementById("project-modal");
+  const modalClose = document.getElementById("modal-close");
+  const modalKicker = document.getElementById("modal-kicker");
+  const modalTitle = document.getElementById("modal-title");
+  const modalSub = document.getElementById("modal-sub");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalBullets = document.getElementById("modal-bullets");
+  const modalTags = document.getElementById("modal-tags");
+  const modalActions = document.getElementById("modal-actions");
+
+  function openProjectModal(key) {
+    const data = PROJECTS[key];
+    if (!data || !modal) return;
+
+    modalKicker.textContent = data.kicker;
+    modalTitle.textContent = data.title;
+    modalSub.textContent = data.sub;
+    modalDesc.textContent = data.desc;
+
+    modalBullets.innerHTML = "";
+    data.bullets.forEach(function (item) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      modalBullets.appendChild(li);
+    });
+
+    modalTags.innerHTML = "";
+    data.tags.forEach(function (tag) {
+      const span = document.createElement("span");
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+    modalActions.innerHTML = "";
+    if (data.live) {
+      modalActions.appendChild(createModalLink("Open Live App ↗", data.live, true));
+    }
+    if (data.cert) {
+      modalActions.appendChild(createModalLink("View Certificate ↗", data.cert, true));
+    }
+    if (data.repo) {
+      modalActions.appendChild(createModalLink("GitHub Repository ↗", data.repo, false));
     }
 
-    // 2. Scroll Animations (Intersection Observer)
-    const observerOptions = {
-        threshold: 0.1
-    };
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('show');
-                observer.unobserve(entry.target); // Only animate once
-            }
-        });
-    }, observerOptions);
+  function createModalLink(label, href, primary) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = primary ? "fact-btn fact-btn-primary" : "fact-btn";
+    a.textContent = label;
+    return a;
+  }
 
-    const hiddenElements = document.querySelectorAll('.hidden');
-    hiddenElements.forEach((el) => observer.observe(el));
+  function closeProjectModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
 
-    // 3. Mobile Menu Toggle
-    const menuBtn = document.querySelector('.menu-btn');
-    const navLinks = document.querySelector('nav');
+  document.querySelectorAll(".work-tile").forEach(function (tile) {
+    tile.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.stopPropagation();
+      });
+    });
 
-    if (menuBtn && navLinks) {
-        menuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            menuBtn.classList.toggle('open');
+    tile.addEventListener("click", function () {
+      openProjectModal(tile.getAttribute("data-project"));
+    });
 
-            // Toggle icon
-            if (navLinks.classList.contains('active')) {
-                menuBtn.textContent = '✕';
-            } else {
-                menuBtn.textContent = '☰';
-            }
-        });
+    tile.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openProjectModal(tile.getAttribute("data-project"));
+      }
+    });
+  });
+
+  if (modalClose && modal) {
+    modalClose.addEventListener("click", closeProjectModal);
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeDrawer();
+      closeProjectModal();
     }
-});
+  });
+
+  // 4. Copy Email with Toast
+  const toast = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast() {
+    if (!toast) return;
+    toast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.hidden = true;
+    }, 2200);
+  }
+
+  document.querySelectorAll(".copy-email-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const email = btn.getAttribute("data-email") || "sahilrawat1415@gmail.com";
+      const original = btn.textContent;
+
+      function onDone() {
+        showToast();
+        btn.textContent = "Copied";
+        setTimeout(function () {
+          btn.textContent = original;
+        }, 1600);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(onDone).catch(function () {
+          fallbackCopy(email);
+          onDone();
+        });
+      } else {
+        fallbackCopy(email);
+        onDone();
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    const el = document.createElement("textarea");
+    el.value = text;
+    el.setAttribute("readonly", "");
+    el.style.position = "absolute";
+    el.style.left = "-9999px";
+    document.body.appendChild(el);
+    el.select();
+    try {
+      document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(el);
+  }
+
+  // 5. Live New Delhi (IST) Clock in Micro Bar
+  const clockEl = document.getElementById("live-clock");
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(now);
+      clockEl.textContent = "NEW DELHI \u2022 " + ist;
+    } catch (e) {
+      clockEl.textContent = "NEW DELHI, INDIA";
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // 6. Scroll Spy
+  const navLinks = document.querySelectorAll(".topbar-nav a");
+  const spyTargets = document.querySelectorAll("section[id], footer[id]");
+  if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    spyTargets.forEach(function (el) {
+      spy.observe(el);
+    });
+  }
+})();
