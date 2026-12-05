@@ -207,6 +207,7 @@
   const cylCounter = document.getElementById("cyl-counter");
   const cylSpotTitle = document.getElementById("cyl-spot-title");
   const cylSpotSub = document.getElementById("cyl-spot-sub");
+  const cylSpotActions = document.getElementById("cyl-spot-actions");
   const prevBtn = document.getElementById("cyl-prev");
   const nextBtn = document.getElementById("cyl-next");
   let activeCylIdx = 0;
@@ -233,6 +234,44 @@
     if (data && cylSpotTitle && cylSpotSub) {
       cylSpotTitle.textContent = data.title;
       cylSpotSub.textContent = data.sub;
+    }
+    if (data && cylSpotActions) {
+      cylSpotActions.innerHTML = "";
+      if (data.live) {
+        const liveA = document.createElement("a");
+        liveA.href = data.live;
+        liveA.target = "_blank";
+        liveA.rel = "noopener noreferrer";
+        liveA.className = "tile-pill tile-pill-live";
+        liveA.textContent = "Live ↗";
+        cylSpotActions.appendChild(liveA);
+      }
+      if (data.cert) {
+        const certA = document.createElement("a");
+        certA.href = data.cert;
+        certA.target = "_blank";
+        certA.rel = "noopener noreferrer";
+        certA.className = "tile-pill tile-pill-live";
+        certA.textContent = "Cert ↗";
+        cylSpotActions.appendChild(certA);
+      }
+      if (data.repo) {
+        const repoA = document.createElement("a");
+        repoA.href = data.repo;
+        repoA.target = "_blank";
+        repoA.rel = "noopener noreferrer";
+        repoA.className = "tile-pill";
+        repoA.textContent = "GitHub ↗";
+        cylSpotActions.appendChild(repoA);
+      }
+      const caseBtn = document.createElement("button");
+      caseBtn.type = "button";
+      caseBtn.className = "tile-pill";
+      caseBtn.textContent = "Details →";
+      caseBtn.addEventListener("click", function () {
+        openProjectModal(key);
+      });
+      cylSpotActions.appendChild(caseBtn);
     }
   }
 
@@ -523,7 +562,7 @@
       const absD = Math.abs(delta);
       const angleDeg = delta * stepDeg;
       const opacity =
-        absD > 2.95 ? 0 : absD <= 2.3 ? 1 : Math.max(0, 1 - (absD - 2.3) / 0.65);
+        absD > 3.15 ? 0 : absD <= 2.3 ? 1 : Math.max(0.08, 1 - (absD - 2.3) / 0.85);
 
       card.style.transform =
         "translate3d(0, 0, " +
@@ -534,8 +573,8 @@
         cylinderRadius.toFixed(1) +
         "px)";
       card.style.opacity = opacity.toFixed(3);
-      card.style.zIndex = String(Math.round(50 - absD * 10));
-      card.style.pointerEvents = absD > 2.4 ? "none" : "auto";
+      card.style.zIndex = String(Math.round(100 - absD * 10));
+      card.style.pointerEvents = absD > 3.1 ? "none" : "auto";
     });
 
     const nearest = ((Math.round(currentCyl) % total) + total) % total;
