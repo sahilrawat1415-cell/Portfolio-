@@ -1767,60 +1767,48 @@ button {
 
 @media (max-width: 900px) {
   .work-carousel-runway {
-    height: auto;
+    height: 240vh;
   }
 
   .work-carousel-sticky {
-    position: relative;
-    top: auto;
-    height: auto;
-    min-height: auto;
-    padding: 36px var(--gutter) 44px;
-    overflow: visible;
+    position: sticky;
+    top: 62px;
+    height: calc(100svh - 62px);
+    min-height: 495px;
+    padding: 12px var(--gutter) 14px;
+    gap: 8px;
+    overflow: hidden;
+    touch-action: pan-y;
   }
 
   .work-hud-hint {
-    display: none;
+    font-size: 0.64rem;
   }
 
   .cyl-stage {
-    flex: none;
-    height: auto;
-    min-height: 450px;
-    padding: 18px 8vw;
-    display: block;
-    overflow-x: auto;
-    overflow-y: visible;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    pointer-events: auto;
-  }
-
-  .cyl-stage::-webkit-scrollbar {
-    display: none;
+    flex: 1;
+    min-height: 330px;
+    perspective: 820px;
+    overflow: visible;
+    background: transparent;
+    pointer-events: none;
   }
 
   .cyl-stage::before,
   .cyl-stage::after {
-    display: none;
-  }
-
-  .cyl-track {
-    display: flex;
-    width: max-content;
-    height: auto;
-    gap: 16px;
-    align-items: stretch;
+    width: 5%;
   }
 
   .cyl-card {
-    position: relative;
-    width: min(82vw, 370px);
-    height: auto;
-    min-height: 430px;
-    flex: 0 0 auto;
-    scroll-snap-align: center;
+    position: absolute;
+    width: min(74vw, 310px);
+    height: clamp(330px, 50svh, 430px);
+    touch-action: pan-y;
+  }
+
+  .cyl-spotlight {
+    gap: 8px;
+    padding-top: 8px;
   }
 }
 
@@ -1869,6 +1857,44 @@ button {
     font-size: clamp(3rem, 13.5vw, 4.4rem);
   }
 
+  .work-hud-hint {
+    display: none;
+  }
+
+  .cyl-card {
+    padding: 12px;
+    gap: 7px;
+  }
+
+  .poster-head .tile-title {
+    font-size: 1.05rem;
+  }
+
+  .poster-head .tile-sub {
+    font-size: 0.74rem;
+  }
+
+  .poster-visual {
+    padding: 9px;
+  }
+
+  .arch-node {
+    padding: 5px 7px;
+  }
+
+  .arch-node strong {
+    font-size: 0.68rem;
+  }
+
+  .arch-kicker {
+    font-size: 0.52rem;
+  }
+
+  .cyl-spot-actions .tile-pill {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+
   .editorial-section {
     padding: 22px 0 56px;
   }
@@ -1884,9 +1910,31 @@ button {
   }
 
   .cyl-card {
-    width: 85vw;
-    min-height: 405px;
-    padding: 14px;
+    width: min(76vw, 305px);
+    height: clamp(325px, 49svh, 410px);
+    padding: 11px;
+  }
+
+  .critic-score {
+    font-size: 1.35rem;
+  }
+
+  .poster-card {
+    padding: 8px 6px;
+    min-height: 64px;
+  }
+
+  .ipl-bars {
+    height: 76px;
+  }
+
+  .decode-top strong {
+    font-size: 1.45rem;
+  }
+
+  .cyl-dot {
+    padding: 5px 9px;
+    font-size: 0.66rem;
   }
 
   .micro-bar {
