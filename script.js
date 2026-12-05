@@ -12,6 +12,18 @@
         "Stream-segments audio via FFmpeg into lightweight 16kHz mono MP3 chunks and runs concurrent Map-Reduce LLM summarization.",
         "Persists multi-video sessions in ChromaDB with LangChain LCEL retrieval citing exact spoken timestamps plus one-click PDF export."
       ],
+      metrics: [
+        { value: "EN + Hinglish", label: "Groq Whisper-v3 & Sarvam AI" },
+        { value: "16kHz MP3", label: "FFmpeg Stream Chunking" },
+        { value: "ChromaDB RAG", label: "Timestamp-Cited Q&A + PDF" }
+      ],
+      flow: [
+        { tag: "INGEST", text: "YouTube / Media" },
+        { tag: "CHUNKS", text: "FFmpeg 16kHz" },
+        { tag: "DUAL STT", text: "Whisper-v3 | Sarvam" },
+        { tag: "INDEX", text: "ChromaDB + Summary" },
+        { tag: "SERVE", text: "FastAPI :8000 / Streamlit" }
+      ],
       tags: ["Python", "LangChain LCEL", "Groq API", "Sarvam AI", "ChromaDB", "FastAPI", "Streamlit", "FFmpeg"],
       live: "https://ai-video-summary.streamlit.app/",
       repo: "https://github.com/sahilrawat1415-cell/AI-Video-Assistant-"
@@ -25,6 +37,17 @@
         "Search & Reader agents query Tavily Search and extract clean web content with BeautifulSoup and Requests.",
         "Automated Critic Agent (LLM-as-a-Judge) scores reports out of 10 across credibility, citation accuracy, evidence, depth, and clarity.",
         "Resilient Groq rate-limit retry handling deployed with an interactive Streamlit stepper dashboard and Markdown export."
+      ],
+      metrics: [
+        { value: "4 Agents", label: "Search, Reader, Writer & Critic" },
+        { value: "1–10 Audit", label: "LLM-as-a-Judge Rubric" },
+        { value: "Tavily + Groq", label: "Live Web Retrieval & Synthesis" }
+      ],
+      flow: [
+        { tag: "01 SEARCH", text: "Tavily Web Query" },
+        { tag: "02 READER", text: "BeautifulSoup Extract" },
+        { tag: "03 WRITER", text: "Markdown Synthesis" },
+        { tag: "04 CRITIC", text: "Factuality Audit /10" }
       ],
       tags: ["Python", "LangChain", "Groq LLM", "Tavily API", "BeautifulSoup", "Streamlit"],
       live: "https://research-agent-jddqunjm6vwgovlrhxtxak.streamlit.app/",
@@ -40,6 +63,17 @@
         "Integrates The Movie Database (TMDB) API for dynamic poster grids, backdrops, release metadata, and trending discovery.",
         "Deployed continuously on Render with a Netflix-inspired interactive Streamlit frontend."
       ],
+      metrics: [
+        { value: "10K+ Films", label: "Vectorized Catalog Matrix" },
+        { value: "TF-IDF Cosine", label: "Content Similarity Ranking" },
+        { value: "FastAPI + UI", label: "Pydantic REST & TMDB Posters" }
+      ],
+      flow: [
+        { tag: "SEED", text: "User Title Input" },
+        { tag: "VECTORIZE", text: "TF-IDF Matrix" },
+        { tag: "SCORE", text: "Cosine Top-N API" },
+        { tag: "ENRICH", text: "TMDB Posters UI" }
+      ],
       tags: ["Python", "FastAPI", "Scikit-learn", "TF-IDF", "TMDB API", "Streamlit", "Render"],
       live: "https://movie-recommendation-1-9vw6.onrender.com",
       repo: "https://github.com/sahilrawat1415-cell/Movie-Recommendation"
@@ -53,6 +87,17 @@
         "Pre-clusters track datasets in Scikit-learn based on multi-dimensional Spotify audio features.",
         "Flask backend handles search queries, filters out seed artist duplicates, and ranks top cluster matches by popularity.",
         "Served behind Gunicorn on Render with a dark Spotify-inspired web interface."
+      ],
+      metrics: [
+        { value: "Top 5 Tracks", label: "Clustered Vibe Matches" },
+        { value: "K-Means", label: "Audio Feature Grouping" },
+        { value: "Flask WSGI", label: "Gunicorn Cloud App" }
+      ],
+      flow: [
+        { tag: "SEED", text: "Track Search" },
+        { tag: "CLUSTER", text: "Acoustic Feature Map" },
+        { tag: "FILTER", text: "De-Dup & Popularity" },
+        { tag: "OUTPUT", text: "Top-5 Track Feed" }
       ],
       tags: ["Python", "Flask", "Scikit-learn", "Pandas", "Gunicorn", "Render"],
       live: "https://spotify-recommendation-using-ml.onrender.com/",
@@ -68,6 +113,17 @@
         "Uses a 256-token context window with residual connections, layer normalization, and dropout regularization.",
         "Includes both modular Python training scripts (gpt.py, train.py) and interactive Jupyter experimentation."
       ],
+      metrics: [
+        { value: "6L / 6 Heads", label: "Causal Multi-Head Attention" },
+        { value: "384 Dim", label: "Token + Position Embeddings" },
+        { value: "256 Block", label: "Autoregressive Context" }
+      ],
+      flow: [
+        { tag: "TOKENIZE", text: "Char Embeddings" },
+        { tag: "BLOCKS x6", text: "Masked Self-Attn + MLP" },
+        { tag: "NORM", text: "Residuals + LayerNorm" },
+        { tag: "DECODE", text: "Next-Token Sampling" }
+      ],
       tags: ["PyTorch", "Python", "Transformers", "Self-Attention", "Deep Learning"],
       repo: "https://github.com/sahilrawat1415-cell/nano-gpt"
     },
@@ -81,6 +137,17 @@
         "Compares batsmen and bowlers head-to-head with Strike Rate vs Consistency bubble visualizations.",
         "Provides venue scoring patterns, toss-impact analysis, and cleaned CSV exports."
       ],
+      metrics: [
+        { value: "200K+ Balls", label: "Ball-by-Ball Dataset" },
+        { value: "1,000+ Games", label: "16 Seasons (2008–2024)" },
+        { value: "600+ Players", label: "Phase & Venue Profiling" }
+      ],
+      flow: [
+        { tag: "INGEST", text: "Deliveries + Matches CSV" },
+        { tag: "SEGMENT", text: "Powerplay / Mid / Death" },
+        { tag: "MATCHUP", text: "Strike Rate vs Avg" },
+        { tag: "EXPORT", text: "Interactive Streamlit UI" }
+      ],
       tags: ["Python", "Streamlit", "Pandas", "Matplotlib", "EDA"],
       repo: "https://github.com/sahilrawat1415-cell/projectipl"
     },
@@ -93,6 +160,17 @@
         "Built a SMOTE-balanced Credit Card Fraud Detection classifier (Logistic Regression 0.9765 ROC-AUC + Random Forest).",
         "Engineered Customer Personality Segmentation pipelines with StandardScaler, PCA dimensionality reduction, and K-Means clustering.",
         "Automated EDA and reporting workflows using Pandas, NumPy, and reusable Python scripts."
+      ],
+      metrics: [
+        { value: "0.9765 AUC", label: "SMOTE Fraud Classifier" },
+        { value: "300K+ Rows", label: "Pandas & NumPy EDA" },
+        { value: "PCA + K-Means", label: "Customer Cohorts" }
+      ],
+      flow: [
+        { tag: "CLEAN", text: "300K+ Record EDA" },
+        { tag: "BALANCE", text: "SMOTE + StandardScaler" },
+        { tag: "MODEL", text: "LogReg / RF + K-Means" },
+        { tag: "AUDIT", text: "0.9765 ROC-AUC Verified" }
       ],
       tags: ["Python", "Scikit-learn", "SMOTE", "PCA", "K-Means", "Pandas", "NumPy"],
       cert: "https://drive.google.com/file/d/1xqN_PWlx1Wsyj9zClXtoa0dNueoJlKJa/view?usp=drive_link",
@@ -141,9 +219,12 @@
   const modalTitle = document.getElementById("modal-title");
   const modalSub = document.getElementById("modal-sub");
   const modalDesc = document.getElementById("modal-desc");
+  const modalMetrics = document.getElementById("modal-metrics");
+  const modalArch = document.getElementById("modal-arch");
   const modalBullets = document.getElementById("modal-bullets");
   const modalTags = document.getElementById("modal-tags");
   const modalActions = document.getElementById("modal-actions");
+  const modalColdNote = document.getElementById("modal-cold-note");
 
   function openProjectModal(key) {
     const data = PROJECTS[key];
@@ -153,6 +234,44 @@
     modalTitle.textContent = data.title;
     modalSub.textContent = data.sub;
     modalDesc.textContent = data.desc;
+
+    if (modalMetrics) {
+      modalMetrics.innerHTML = "";
+      (data.metrics || []).forEach(function (m) {
+        const box = document.createElement("div");
+        box.className = "modal-metric-tile";
+        const strong = document.createElement("strong");
+        strong.textContent = m.value;
+        const span = document.createElement("span");
+        span.textContent = m.label;
+        box.appendChild(strong);
+        box.appendChild(span);
+        modalMetrics.appendChild(box);
+      });
+    }
+
+    if (modalArch) {
+      modalArch.innerHTML = "";
+      const flowSteps = data.flow || [];
+      flowSteps.forEach(function (step, i) {
+        const box = document.createElement("div");
+        box.className = "modal-arch-step";
+        const small = document.createElement("small");
+        small.textContent = step.tag;
+        const strong = document.createElement("strong");
+        strong.textContent = step.text;
+        box.appendChild(small);
+        box.appendChild(strong);
+        modalArch.appendChild(box);
+        if (i < flowSteps.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "modal-arch-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "→";
+          modalArch.appendChild(arrow);
+        }
+      });
+    }
 
     modalBullets.innerHTML = "";
     data.bullets.forEach(function (item) {
@@ -177,6 +296,16 @@
     }
     if (data.repo) {
       modalActions.appendChild(createModalLink("GitHub Repository ↗", data.repo, false));
+    }
+
+    if (modalColdNote) {
+      if (data.live) {
+        modalColdNote.textContent =
+          "Note: Live app runs on a free cloud instance — first load may take ~15–25s to wake from sleep.";
+        modalColdNote.hidden = false;
+      } else {
+        modalColdNote.hidden = true;
+      }
     }
 
     modal.hidden = false;
@@ -378,6 +507,15 @@
     if (event.key === "Escape") {
       closeDrawer();
       closeProjectModal();
+      return;
+    }
+    if ((modal && !modal.hidden) || !workRunway) return;
+    const wr = workRunway.getBoundingClientRect();
+    if (wr.top >= window.innerHeight || wr.bottom <= 80) return;
+    if (event.key === "ArrowRight" && activeCylIdx < workCards.length - 1) {
+      scrollToCylIndex(activeCylIdx + 1);
+    } else if (event.key === "ArrowLeft" && activeCylIdx > 0) {
+      scrollToCylIndex(activeCylIdx - 1);
     }
   });
 
