@@ -329,7 +329,7 @@
     });
   }
 
-  // 7. Scroll Progress, Stepped Reveals, Focus Highlight & Hero Stop-Motion Glide
+  // 7. Smooth Scroll Progress, Reveals, Focus Spotlight & Hero Glide
   const prefersReducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -360,7 +360,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
     );
 
     revealTargets.forEach(function (el) {
@@ -380,6 +380,30 @@
     focusSection.classList.add("focus-scroll-active");
   }
 
+  let currentX = 0;
+  let currentY = 0;
+  let targetX = 0;
+  let targetY = 0;
+  let animFrameId = 0;
+
+  function renderHeroGlide() {
+    animFrameId = 0;
+    if (!heroWrap) return;
+    currentX += (targetX - currentX) * 0.16;
+    currentY += (targetY - currentY) * 0.16;
+    const done =
+      Math.abs(targetX - currentX) < 0.05 && Math.abs(targetY - currentY) < 0.05;
+    if (done) {
+      currentX = targetX;
+      currentY = targetY;
+    }
+    heroWrap.style.transform =
+      "translate3d(" + currentX.toFixed(2) + "px, " + currentY.toFixed(2) + "px, 0)";
+    if (!done) {
+      animFrameId = window.requestAnimationFrame(renderHeroGlide);
+    }
+  }
+
   function updateScrollEffects() {
     const docEl = document.documentElement;
     const maxScroll = docEl.scrollHeight - window.innerHeight;
@@ -387,7 +411,7 @@
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
 
     if (progressBar) {
-      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
 
     if (heroWrap) {
@@ -396,11 +420,12 @@
       } else {
         const heroSpan = Math.max(1, window.innerHeight * 0.9);
         const heroProgress = Math.min(1, Math.max(0, scrollY / heroSpan));
-        const maxShiftX = window.innerWidth < 600 ? 9 : 18;
-        const stepX = Math.round((heroProgress * maxShiftX) / 3) * 3;
-        const stepY = Math.round((heroProgress * 12) / 3) * 3;
-        heroWrap.style.transform =
-          "translate3d(" + stepX + "px, " + stepY + "px, 0)";
+        const maxShiftX = window.innerWidth < 600 ? 8 : 16;
+        targetX = heroProgress * maxShiftX;
+        targetY = heroProgress * 10;
+        if (!animFrameId) {
+          animFrameId = window.requestAnimationFrame(renderHeroGlide);
+        }
       }
     }
 
@@ -413,13 +438,13 @@
           li.classList.remove("is-focused");
         });
       } else {
-        const targetY = window.innerHeight * 0.48;
+        const targetYPos = window.innerHeight * 0.48;
         let activeIdx = 0;
         let bestDist = Infinity;
         focusItems.forEach(function (li, idx) {
           const rect = li.getBoundingClientRect();
           const center = (rect.top + rect.bottom) * 0.5;
-          const dist = Math.abs(center - targetY);
+          const dist = Math.abs(center - targetYPos);
           if (dist < bestDist) {
             bestDist = dist;
             activeIdx = idx;
