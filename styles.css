@@ -336,22 +336,6 @@ button {
   letter-spacing: 0.03em;
 }
 
-.hero-resume-cue {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #6ee7b7;
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: 999px;
-  padding: 3px 10px;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.hero-resume-cue:hover {
-  border-color: #10b981;
-  background: rgba(16, 185, 129, 0.16);
-  color: #ffffff;
-}
-
 .hero-bottom-right {
   display: flex;
   align-items: baseline;
