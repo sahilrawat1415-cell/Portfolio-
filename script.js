@@ -275,6 +275,35 @@
     }
   }
 
+  const workSticky = document.querySelector(".work-carousel-sticky");
+  let cachedIsCompact = false;
+  let cachedCardW = 310;
+  let cachedMaxRun = 1;
+  let cachedGap = 32;
+  let cachedStepDeg = 25;
+  let cachedAbsLimit = 3.15;
+  let cachedFadeStart = 2.3;
+  let cachedRadius = 700;
+
+  function measureCarouselLayout() {
+    cachedIsCompact = window.innerWidth <= 900;
+    cachedCardW =
+      (workCards[0] && workCards[0].offsetWidth) || (cachedIsCompact ? 280 : 310);
+    const runwayH = workRunway ? workRunway.offsetHeight : 0;
+    const stickyH = workSticky
+      ? workSticky.offsetHeight
+      : Math.max(1, window.innerHeight - 62);
+    cachedMaxRun = Math.max(1, runwayH - stickyH);
+    cachedGap = cachedIsCompact
+      ? Math.max(20, cachedCardW * 0.09)
+      : Math.max(28, cachedCardW * 0.11);
+    cachedStepDeg = cachedIsCompact ? 24 : 25;
+    cachedAbsLimit = cachedIsCompact ? 2.15 : 3.15;
+    cachedFadeStart = cachedIsCompact ? 1.35 : 2.3;
+    cachedRadius =
+      (cachedCardW + cachedGap) / (2 * Math.tan((cachedStepDeg * Math.PI) / 360));
+  }
+
   function scrollToCylIndex(idx) {
     const clamped = Math.max(0, Math.min(workCards.length - 1, idx));
     if (!workCards[clamped]) return;
@@ -283,9 +312,8 @@
       const runwayTop =
         workRunway.getBoundingClientRect().top +
         (window.scrollY || window.pageYOffset || 0);
-      const maxRun = Math.max(1, workRunway.offsetHeight - (window.innerHeight - 62));
       const destY =
-        runwayTop - 62 + (clamped / Math.max(1, workCards.length - 1)) * maxRun;
+        runwayTop - 62 + (clamped / Math.max(1, workCards.length - 1)) * cachedMaxRun;
       window.scrollTo({
         top: Math.max(0, destY),
         behavior: prefersReducedMotion ? "auto" : "smooth"
@@ -526,38 +554,36 @@
     cylRafId = 0;
     if (!workCards.length) return;
 
+    const smoothFactor = cachedIsCompact ? 0.28 : 0.15;
     if (prefersReducedMotion || !cylInitialized) {
       currentCyl = targetCyl;
       cylInitialized = true;
     } else {
-      currentCyl += (targetCyl - currentCyl) * 0.16;
+      currentCyl += (targetCyl - currentCyl) * smoothFactor;
     }
 
     const done = Math.abs(targetCyl - currentCyl) < 0.002;
     if (done) currentCyl = targetCyl;
 
     const total = workCards.length;
-    const isCompact = window.innerWidth <= 900;
-    const cardW = workCards[0].offsetWidth || (isCompact ? 280 : 310);
-    const gap = isCompact ? Math.max(18, cardW * 0.08) : Math.max(28, cardW * 0.11);
-    const stepDeg = isCompact ? 32 : 25;
-    const absLimit = isCompact ? 2.2 : 3.15;
-    const fadeStart = isCompact ? 1.4 : 2.3;
-    const cylinderRadius =
-      (cardW + gap) / (2 * Math.tan((stepDeg * Math.PI) / 360));
+    const cylinderRadius = cachedRadius;
 
     workCards.forEach(function (card, idx) {
       let delta = (((idx - currentCyl) % total) + total) % total;
       if (delta > total / 2) delta -= total;
 
       const absD = Math.abs(delta);
-      const angleDeg = delta * stepDeg;
+      const angleDeg = delta * cachedStepDeg;
       const opacity =
-        absD > absLimit
+        absD > cachedAbsLimit
           ? 0
-          : absD <= fadeStart
+          : absD <= cachedFadeStart
           ? 1
-          : Math.max(0.08, 1 - (absD - fadeStart) / Math.max(0.1, absLimit - fadeStart));
+          : Math.max(
+              0.08,
+              1 - (absD - cachedFadeStart) / Math.max(0.1, cachedAbsLimit - cachedFadeStart)
+            );
+      const hidden = absD > cachedAbsLimit;
 
       card.style.transform =
         "translate3d(0, 0, " +
@@ -568,8 +594,9 @@
         cylinderRadius.toFixed(1) +
         "px)";
       card.style.opacity = opacity.toFixed(3);
+      card.style.visibility = hidden ? "hidden" : "visible";
       card.style.zIndex = String(Math.round(100 - absD * 10));
-      card.style.pointerEvents = absD > absLimit - 0.05 ? "none" : "auto";
+      card.style.pointerEvents = absD > cachedAbsLimit - 0.05 ? "none" : "auto";
     });
 
     const nearest = ((Math.round(currentCyl) % total) + total) % total;
@@ -583,7 +610,6 @@
   }
 
   // Horizontal thumb-swipe navigation on phones/tablets cleanly syncs with 3D cylinder
-  const workSticky = document.querySelector(".work-carousel-sticky");
   let swipeStartX = 0;
   let swipeStartY = 0;
   if (workSticky) {
@@ -602,7 +628,7 @@
         if (!event.changedTouches || !event.changedTouches.length) return;
         const dx = event.changedTouches[0].clientX - swipeStartX;
         const dy = event.changedTouches[0].clientY - swipeStartY;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
           scrollToCylIndex(activeCylIdx + (dx < 0 ? 1 : -1));
         }
       },
@@ -621,13 +647,9 @@
     }
 
     if (workRunway && workCards.length) {
-      const rect = workRunway.getBoundingClientRect();
+      const rectTop = workRunway.getBoundingClientRect().top;
       const stickyTop = 62;
-      const maxRun = Math.max(
-        1,
-        workRunway.offsetHeight - (window.innerHeight - stickyTop)
-      );
-      const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / maxRun));
+      const progress = Math.min(1, Math.max(0, (stickyTop - rectTop) / cachedMaxRun));
       targetCyl = progress * (workCards.length - 1);
       if (!cylRafId) {
         cylRafId = window.requestAnimationFrame(applyCylinderPose);
@@ -689,8 +711,15 @@
     }
   }
 
+  function onResizeLayout() {
+    measureCarouselLayout();
+    requestScrollUpdate();
+  }
+
   setActiveSpotlight(0);
+  measureCarouselLayout();
   updateScrollEffects();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
-  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", onResizeLayout, { passive: true });
+  window.addEventListener("orientationchange", onResizeLayout, { passive: true });
 })();

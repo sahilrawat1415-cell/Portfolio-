@@ -1766,8 +1766,14 @@ button {
 }
 
 @media (max-width: 900px) {
+  .topbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(0, 0, 0, 0.94);
+  }
+
   .work-carousel-runway {
-    height: 240vh;
+    height: 280vh;
   }
 
   .work-carousel-sticky {
@@ -1788,7 +1794,7 @@ button {
   .cyl-stage {
     flex: 1;
     min-height: 330px;
-    perspective: 820px;
+    perspective: 900px;
     overflow: visible;
     background: transparent;
     pointer-events: none;
@@ -1803,7 +1809,22 @@ button {
     position: absolute;
     width: min(74vw, 310px);
     height: clamp(330px, 50svh, 430px);
+    box-shadow: none;
+    will-change: transform;
     touch-action: pan-y;
+  }
+
+  .cyl-card.is-center {
+    box-shadow: none;
+    border-color: rgba(255, 255, 255, 0.52);
+  }
+
+  .cyl-card:not(.is-center) .arch-connector span,
+  .cyl-card:not(.is-center) .arch-step .arch-node,
+  .cyl-card:not(.is-center) .agent-node,
+  .cyl-card:not(.is-center) .f-track i,
+  .cyl-card:not(.is-center) .gpt-matrix span {
+    animation-play-state: paused;
   }
 
   .cyl-spotlight {
