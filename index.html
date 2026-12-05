@@ -20,13 +20,14 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261205b" />
+  <link rel="stylesheet" href="styles.css?v=20261205c" />
 </head>
 <body>
   <a href="#work" class="skip-link">Skip to work feed</a>
 
   <!-- Minimalist Sticky Header -->
   <header class="topbar" id="top">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <div class="topbar-inner">
       <div class="topbar-left">
         <a href="#top" class="monogram" aria-label="Sahil Rawat Home">S</a>
@@ -79,7 +80,7 @@
       <div class="hero-stage">
         <div class="hero-figure-wrap" id="hero-figure-wrap">
           <img
-            src="assets/hero-nimbus.gif?v=20261205b"
+            src="assets/hero-nimbus.gif?v=20261205c"
             alt="Fast-paced pixel art Goku flying on the Nimbus cloud"
             class="hero-figure"
             id="hero-figure"
@@ -126,7 +127,7 @@
 
           <div class="tile-canvas canvas-video">
             <div class="arch-board" aria-label="AI Video Assistant System Architecture">
-              <div class="arch-col">
+              <div class="arch-col arch-step" style="--step-idx: 0">
                 <div class="arch-node">
                   <span class="arch-kicker">INPUT</span>
                   <strong>YouTube / Local Media</strong>
@@ -139,9 +140,9 @@
                 </div>
               </div>
 
-              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+              <div class="arch-connector" aria-hidden="true"><span>&#8594;</span></div>
 
-              <div class="arch-col">
+              <div class="arch-col arch-col-branch arch-step" style="--step-idx: 1">
                 <div class="arch-node arch-node-sub">
                   <span class="arch-kicker">ENGLISH AUDIO</span>
                   <strong>Groq Whisper v3-turbo</strong>
@@ -152,18 +153,18 @@
                 </div>
               </div>
 
-              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+              <div class="arch-connector" aria-hidden="true"><span>&#8594;</span></div>
 
-              <div class="arch-col">
+              <div class="arch-col arch-step" style="--step-idx: 2">
                 <div class="arch-node arch-node-accent">
                   <span class="arch-kicker">ANALYSIS CORE</span>
                   <strong>Timestamped Transcript &amp; LLM Analysis Pipeline</strong>
                 </div>
               </div>
 
-              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+              <div class="arch-connector" aria-hidden="true"><span>&#8594;</span></div>
 
-              <div class="arch-col arch-col-wide">
+              <div class="arch-col arch-col-wide arch-step" style="--step-idx: 3">
                 <div class="arch-node arch-node-list">
                   <span class="arch-kicker">LLM EXECUTIVE INSIGHTS</span>
                   <ul>
@@ -183,9 +184,9 @@
                 </div>
               </div>
 
-              <div class="arch-h-arrow" aria-hidden="true">&#8594;</div>
+              <div class="arch-connector" aria-hidden="true"><span>&#8594;</span></div>
 
-              <div class="arch-col">
+              <div class="arch-col arch-step" style="--step-idx: 4">
                 <div class="arch-node arch-node-accent">
                   <span class="arch-kicker">RETRIEVAL</span>
                   <strong>Grounded RAG Engine</strong>
@@ -653,6 +654,6 @@
     Copied <strong>sahilrawat1415@gmail.com</strong>
   </div>
 
-  <script src="script.js?v=20261205b"></script>
+  <script src="script.js?v=20261205c"></script>
 </body>
 </html>

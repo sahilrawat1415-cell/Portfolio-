@@ -328,4 +328,123 @@
       spy.observe(el);
     });
   }
+
+  // 7. Scroll Progress, Stepped Reveals, Focus Highlight & Hero Stop-Motion Glide
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const progressBar = document.getElementById("scroll-progress");
+  const heroWrap = document.getElementById("hero-figure-wrap");
+  const focusSection = document.getElementById("focus");
+  const focusItems = focusSection
+    ? Array.prototype.slice.call(focusSection.querySelectorAll(".focus-list li"))
+    : [];
+  const revealTargets = Array.prototype.slice.call(
+    document.querySelectorAll(
+      ".work-tile, .featured-card, .facts-prose p, .footer-connect-row"
+    )
+  );
+
+  revealTargets.forEach(function (el) {
+    el.setAttribute("data-reveal", "");
+  });
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    document.documentElement.classList.add("reveal-ready");
+    const revealObserver = new IntersectionObserver(
+      function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            entry.target.classList.add("is-inview");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealTargets.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
+        el.classList.add("is-inview");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  } else {
+    revealTargets.forEach(function (el) {
+      el.classList.add("is-inview");
+    });
+  }
+
+  if (focusSection && focusItems.length && !prefersReducedMotion) {
+    focusSection.classList.add("focus-scroll-active");
+  }
+
+  function updateScrollEffects() {
+    const docEl = document.documentElement;
+    const maxScroll = docEl.scrollHeight - window.innerHeight;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+
+    if (progressBar) {
+      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
+    }
+
+    if (heroWrap) {
+      if (prefersReducedMotion) {
+        heroWrap.style.transform = "";
+      } else {
+        const heroSpan = Math.max(1, window.innerHeight * 0.9);
+        const heroProgress = Math.min(1, Math.max(0, scrollY / heroSpan));
+        const maxShiftX = window.innerWidth < 600 ? 9 : 18;
+        const stepX = Math.round((heroProgress * maxShiftX) / 3) * 3;
+        const stepY = Math.round((heroProgress * 12) / 3) * 3;
+        heroWrap.style.transform =
+          "translate3d(" + stepX + "px, " + stepY + "px, 0)";
+      }
+    }
+
+    if (focusSection && focusItems.length && !prefersReducedMotion) {
+      const focusRect = focusSection.getBoundingClientRect();
+      const inBand =
+        focusRect.top < window.innerHeight * 0.88 && focusRect.bottom > 80;
+      if (!inBand) {
+        focusItems.forEach(function (li) {
+          li.classList.remove("is-focused");
+        });
+      } else {
+        const targetY = window.innerHeight * 0.48;
+        let activeIdx = 0;
+        let bestDist = Infinity;
+        focusItems.forEach(function (li, idx) {
+          const rect = li.getBoundingClientRect();
+          const center = (rect.top + rect.bottom) * 0.5;
+          const dist = Math.abs(center - targetY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            activeIdx = idx;
+          }
+        });
+        focusItems.forEach(function (li, idx) {
+          li.classList.toggle("is-focused", idx === activeIdx);
+        });
+      }
+    }
+  }
+
+  let scrollTicking = false;
+  function onScrollFrame() {
+    scrollTicking = false;
+    updateScrollEffects();
+  }
+  function requestScrollUpdate() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(onScrollFrame);
+    }
+  }
+
+  updateScrollEffects();
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
 })();
