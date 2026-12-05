@@ -509,36 +509,37 @@
     const done = Math.abs(targetCyl - currentCyl) < 0.002;
     if (done) currentCyl = targetCyl;
 
-    const radiusX = Math.min(820, Math.max(540, window.innerWidth * 0.62));
-    const radiusZ = 480;
+    const total = workCards.length;
+    const cardW = workCards[0].offsetWidth || 310;
+    const gap = Math.max(28, cardW * 0.11);
+    const stepDeg = 25;
+    const cylinderRadius =
+      (cardW + gap) / (2 * Math.tan((stepDeg * Math.PI) / 360));
 
     workCards.forEach(function (card, idx) {
-      const delta = idx - currentCyl;
+      let delta = (((idx - currentCyl) % total) + total) % total;
+      if (delta > total / 2) delta -= total;
+
       const absD = Math.abs(delta);
-      const angleDeg = delta * 24;
-      const rad = (angleDeg * Math.PI) / 180;
-      const tx = Math.sin(rad) * radiusX;
-      const tz = (Math.cos(rad) - 1) * radiusZ + 38;
-      const scale = Math.max(0.7, 1.03 - absD * 0.11);
-      const opacity = absD > 2.7 ? 0 : Math.max(0, Math.min(1, 1.2 - absD * 0.28));
+      const angleDeg = delta * stepDeg;
+      const opacity =
+        absD > 2.95 ? 0 : absD <= 2.3 ? 1 : Math.max(0, 1 - (absD - 2.3) / 0.65);
 
       card.style.transform =
-        "translate3d(" +
-        tx.toFixed(1) +
-        "px, 0, " +
-        tz.toFixed(1) +
+        "translate3d(0, 0, " +
+        (-cylinderRadius).toFixed(1) +
         "px) rotateY(" +
         angleDeg.toFixed(2) +
-        "deg) scale(" +
-        scale.toFixed(3) +
-        ")";
+        "deg) translate3d(0, 0, " +
+        cylinderRadius.toFixed(1) +
+        "px)";
       card.style.opacity = opacity.toFixed(3);
       card.style.zIndex = String(Math.round(50 - absD * 10));
-      card.style.pointerEvents = absD > 2.35 ? "none" : "auto";
+      card.style.pointerEvents = absD > 2.4 ? "none" : "auto";
     });
 
-    const nearest = Math.round(currentCyl);
-    if (nearest !== activeCylIdx && nearest >= 0 && nearest < workCards.length) {
+    const nearest = ((Math.round(currentCyl) % total) + total) % total;
+    if (nearest !== activeCylIdx && nearest >= 0 && nearest < total) {
       setActiveSpotlight(nearest);
     }
 
@@ -558,14 +559,14 @@
       const rect = card.getBoundingClientRect();
       const cardCenter = rect.left + rect.width * 0.5;
       const dist = cardCenter - stageCenter;
-      const norm = Math.max(-1.6, Math.min(1.6, dist / Math.max(1, rect.width * 0.95)));
+      const norm = Math.max(-1.4, Math.min(1.4, dist / Math.max(1, rect.width * 1.08)));
       const absN = Math.abs(norm);
 
       if (prefersReducedMotion) {
         card.style.transform = "";
       } else {
-        const angle = norm * 16;
-        const scale = Math.max(0.84, 1.0 - absN * 0.08);
+        const angle = norm * 10;
+        const scale = Math.max(0.88, 1.0 - absN * 0.06);
         card.style.transform =
           "rotateY(" + angle.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
       }

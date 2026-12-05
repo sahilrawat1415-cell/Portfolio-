@@ -639,57 +639,35 @@ button {
 .cyl-stage {
   position: relative;
   flex: 1;
-  min-height: 370px;
+  min-height: 390px;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1250px;
+  perspective: 960px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 42% 60% at 50% 50%, rgba(255, 255, 255, 0.06) 0%, transparent 72%),
-    #000000;
+  background: #000000;
 }
 
-/* Soft curved black studio side/rim fades evoking cylinder curvature */
+/* Soft curved black studio side edge fade */
 .cyl-stage::before,
 .cyl-stage::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 11%;
+  width: 9%;
   z-index: 25;
   pointer-events: none;
 }
 
 .cyl-stage::before {
   left: 0;
-  background: linear-gradient(90deg, #000000 12%, transparent 100%);
+  background: linear-gradient(90deg, #000000 18%, transparent 100%);
 }
 
 .cyl-stage::after {
   right: 0;
-  background: linear-gradient(270deg, #000000 12%, transparent 100%);
-}
-
-.cyl-mask-top,
-.cyl-mask-bottom {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 36px;
-  z-index: 24;
-  pointer-events: none;
-}
-
-.cyl-mask-top {
-  top: 0;
-  background: radial-gradient(ellipse 68% 150% at 50% 100%, transparent 62%, rgba(0, 0, 0, 0.92) 96%);
-}
-
-.cyl-mask-bottom {
-  bottom: 0;
-  background: radial-gradient(ellipse 68% 150% at 50% 0%, transparent 62%, rgba(0, 0, 0, 0.92) 96%);
+  background: linear-gradient(270deg, #000000 18%, transparent 100%);
 }
 
 .cyl-track {
@@ -704,11 +682,11 @@ button {
 
 .cyl-card {
   position: absolute;
-  width: clamp(300px, 28vw, 410px);
-  height: clamp(370px, 56svh, 485px);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 16px;
+  width: clamp(270px, 23vw, 350px);
+  height: clamp(380px, 56svh, 485px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -719,8 +697,8 @@ button {
   transform-origin: center center;
   backface-visibility: hidden;
   will-change: transform, opacity;
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8);
-  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .cyl-card.is-center {
@@ -2006,9 +1984,7 @@ button {
   }
 
   .cyl-stage::before,
-  .cyl-stage::after,
-  .cyl-mask-top,
-  .cyl-mask-bottom {
+  .cyl-stage::after {
     display: none;
   }
 
