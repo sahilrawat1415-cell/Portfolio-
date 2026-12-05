@@ -200,7 +200,73 @@
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll(".work-tile").forEach(function (tile) {
+  const workCards = Array.prototype.slice.call(document.querySelectorAll(".cyl-card"));
+  const cylDots = Array.prototype.slice.call(document.querySelectorAll(".cyl-dot"));
+  const workRunway = document.getElementById("work-runway");
+  const cylStage = document.getElementById("cyl-stage");
+  const cylCounter = document.getElementById("cyl-counter");
+  const cylSpotTitle = document.getElementById("cyl-spot-title");
+  const cylSpotSub = document.getElementById("cyl-spot-sub");
+  const prevBtn = document.getElementById("cyl-prev");
+  const nextBtn = document.getElementById("cyl-next");
+  let activeCylIdx = 0;
+  let currentCyl = 0;
+  let targetCyl = 0;
+  let cylRafId = 0;
+  let cylInitialized = false;
+
+  function setActiveSpotlight(idx) {
+    activeCylIdx = idx;
+    const card = workCards[idx];
+    const key = card ? card.getAttribute("data-project") : "";
+    const data = PROJECTS[key];
+
+    workCards.forEach(function (c, i) {
+      c.classList.toggle("is-center", i === idx);
+    });
+    cylDots.forEach(function (d, i) {
+      d.classList.toggle("is-active", i === idx);
+    });
+    if (cylCounter) {
+      cylCounter.textContent = "0" + (idx + 1) + " / 0" + workCards.length;
+    }
+    if (data && cylSpotTitle && cylSpotSub) {
+      cylSpotTitle.textContent = data.title;
+      cylSpotSub.textContent = data.sub;
+    }
+  }
+
+  function scrollToCylIndex(idx) {
+    const clamped = Math.max(0, Math.min(workCards.length - 1, idx));
+    const card = workCards[clamped];
+    if (!card) return;
+
+    if (window.innerWidth <= 900 && cylStage) {
+      const targetLeft =
+        card.offsetLeft - (cylStage.clientWidth - card.offsetWidth) * 0.5;
+      cylStage.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: "smooth"
+      });
+      setActiveSpotlight(clamped);
+      return;
+    }
+
+    if (workRunway) {
+      const runwayTop =
+        workRunway.getBoundingClientRect().top +
+        (window.scrollY || window.pageYOffset || 0);
+      const maxRun = Math.max(1, workRunway.offsetHeight - (window.innerHeight - 62));
+      const destY =
+        runwayTop - 62 + (clamped / Math.max(1, workCards.length - 1)) * maxRun;
+      window.scrollTo({
+        top: Math.max(0, destY),
+        behavior: "smooth"
+      });
+    }
+  }
+
+  workCards.forEach(function (tile, idx) {
     tile.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function (event) {
         event.stopPropagation();
@@ -208,16 +274,41 @@
     });
 
     tile.addEventListener("click", function () {
-      openProjectModal(tile.getAttribute("data-project"));
+      if (idx !== activeCylIdx) {
+        scrollToCylIndex(idx);
+      } else {
+        openProjectModal(tile.getAttribute("data-project"));
+      }
     });
 
     tile.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openProjectModal(tile.getAttribute("data-project"));
+        if (idx !== activeCylIdx) {
+          scrollToCylIndex(idx);
+        } else {
+          openProjectModal(tile.getAttribute("data-project"));
+        }
       }
     });
   });
+
+  cylDots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      scrollToCylIndex(Number(dot.getAttribute("data-dot-idx") || "0"));
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+      scrollToCylIndex(activeCylIdx - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      scrollToCylIndex(activeCylIdx + 1);
+    });
+  }
 
   if (modalClose && modal) {
     modalClose.addEventListener("click", closeProjectModal);
@@ -329,7 +420,7 @@
     });
   }
 
-  // 7. Smooth Scroll Progress, Reveals, Focus Spotlight & Hero Glide
+  // 7. Smooth Scroll Progress, Reveals, Focus Spotlight, Hero Glide & 3D Work Cylinder
   const prefersReducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -341,7 +432,7 @@
     : [];
   const revealTargets = Array.prototype.slice.call(
     document.querySelectorAll(
-      ".work-tile, .featured-card, .facts-prose p, .footer-connect-row"
+      ".featured-card, .facts-prose p, .footer-connect-row"
     )
   );
 
@@ -404,6 +495,111 @@
     }
   }
 
+  function applyCylinderPose() {
+    cylRafId = 0;
+    if (!workCards.length || window.innerWidth <= 900) return;
+
+    if (prefersReducedMotion || !cylInitialized) {
+      currentCyl = targetCyl;
+      cylInitialized = true;
+    } else {
+      currentCyl += (targetCyl - currentCyl) * 0.14;
+    }
+
+    const done = Math.abs(targetCyl - currentCyl) < 0.002;
+    if (done) currentCyl = targetCyl;
+
+    const radiusX = Math.min(820, Math.max(540, window.innerWidth * 0.62));
+    const radiusZ = 480;
+
+    workCards.forEach(function (card, idx) {
+      const delta = idx - currentCyl;
+      const absD = Math.abs(delta);
+      const angleDeg = delta * 24;
+      const rad = (angleDeg * Math.PI) / 180;
+      const tx = Math.sin(rad) * radiusX;
+      const tz = (Math.cos(rad) - 1) * radiusZ + 38;
+      const scale = Math.max(0.7, 1.03 - absD * 0.11);
+      const opacity = absD > 2.7 ? 0 : Math.max(0, Math.min(1, 1.2 - absD * 0.28));
+
+      card.style.transform =
+        "translate3d(" +
+        tx.toFixed(1) +
+        "px, 0, " +
+        tz.toFixed(1) +
+        "px) rotateY(" +
+        angleDeg.toFixed(2) +
+        "deg) scale(" +
+        scale.toFixed(3) +
+        ")";
+      card.style.opacity = opacity.toFixed(3);
+      card.style.zIndex = String(Math.round(50 - absD * 10));
+      card.style.pointerEvents = absD > 2.35 ? "none" : "auto";
+    });
+
+    const nearest = Math.round(currentCyl);
+    if (nearest !== activeCylIdx && nearest >= 0 && nearest < workCards.length) {
+      setActiveSpotlight(nearest);
+    }
+
+    if (!done && !prefersReducedMotion) {
+      cylRafId = window.requestAnimationFrame(applyCylinderPose);
+    }
+  }
+
+  function updateMobileCarousel3D() {
+    if (!cylStage || !workCards.length || window.innerWidth > 900) return;
+    const stageRect = cylStage.getBoundingClientRect();
+    const stageCenter = stageRect.left + stageRect.width * 0.5;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    workCards.forEach(function (card, idx) {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width * 0.5;
+      const dist = cardCenter - stageCenter;
+      const norm = Math.max(-1.6, Math.min(1.6, dist / Math.max(1, rect.width * 0.95)));
+      const absN = Math.abs(norm);
+
+      if (prefersReducedMotion) {
+        card.style.transform = "";
+      } else {
+        const angle = norm * 16;
+        const scale = Math.max(0.84, 1.0 - absN * 0.08);
+        card.style.transform =
+          "rotateY(" + angle.toFixed(2) + "deg) scale(" + scale.toFixed(3) + ")";
+      }
+      card.style.opacity = "";
+      card.style.zIndex = String(Math.round(20 - absN * 5));
+      card.style.pointerEvents = "auto";
+
+      if (absN < bestDist) {
+        bestDist = absN;
+        bestIdx = idx;
+      }
+    });
+
+    if (bestIdx !== activeCylIdx) {
+      setActiveSpotlight(bestIdx);
+    }
+  }
+
+  let mobileScrollTick = false;
+  if (cylStage) {
+    cylStage.addEventListener(
+      "scroll",
+      function () {
+        if (window.innerWidth > 900 || mobileScrollTick) return;
+        mobileScrollTick = true;
+        window.requestAnimationFrame(function () {
+          mobileScrollTick = false;
+          updateMobileCarousel3D();
+        });
+      },
+      { passive: true }
+    );
+  }
+
   function updateScrollEffects() {
     const docEl = document.documentElement;
     const maxScroll = docEl.scrollHeight - window.innerHeight;
@@ -414,15 +610,33 @@
       progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
 
+    if (workRunway && workCards.length) {
+      if (window.innerWidth > 900) {
+        const rect = workRunway.getBoundingClientRect();
+        const stickyTop = 62;
+        const maxRun = Math.max(
+          1,
+          workRunway.offsetHeight - (window.innerHeight - stickyTop)
+        );
+        const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / maxRun));
+        targetCyl = progress * (workCards.length - 1);
+        if (!cylRafId) {
+          cylRafId = window.requestAnimationFrame(applyCylinderPose);
+        }
+      } else {
+        updateMobileCarousel3D();
+      }
+    }
+
     if (heroWrap) {
-      if (prefersReducedMotion) {
+      if (prefersReducedMotion || window.innerWidth <= 900) {
         heroWrap.style.transform = "";
       } else {
         const heroSpan = Math.max(1, window.innerHeight * 0.9);
         const heroProgress = Math.min(1, Math.max(0, scrollY / heroSpan));
-        const maxShiftX = window.innerWidth < 600 ? 8 : 16;
+        const maxShiftX = 14;
         targetX = heroProgress * maxShiftX;
-        targetY = heroProgress * 10;
+        targetY = heroProgress * 8;
         if (!animFrameId) {
           animFrameId = window.requestAnimationFrame(renderHeroGlide);
         }
@@ -469,6 +683,7 @@
     }
   }
 
+  setActiveSpotlight(0);
   updateScrollEffects();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
   window.addEventListener("resize", requestScrollUpdate, { passive: true });
