@@ -538,11 +538,11 @@
 
     const total = workCards.length;
     const isCompact = window.innerWidth <= 900;
-    const cardW = workCards[0].offsetWidth || (isCompact ? 275 : 310);
-    const gap = isCompact ? Math.max(24, cardW * 0.12) : Math.max(30, cardW * 0.12);
-    const stepDeg = isCompact ? 34 : 30;
-    const absLimit = isCompact ? 2.15 : 2.9;
-    const fadeStart = isCompact ? 1.4 : 2.1;
+    const cardW = workCards[0].offsetWidth || (isCompact ? 280 : 310);
+    const gap = isCompact ? Math.max(18, cardW * 0.08) : Math.max(28, cardW * 0.11);
+    const stepDeg = isCompact ? 32 : 25;
+    const absLimit = isCompact ? 2.2 : 3.15;
+    const fadeStart = isCompact ? 1.4 : 2.3;
     const cylinderRadius =
       (cardW + gap) / (2 * Math.tan((stepDeg * Math.PI) / 360));
 
@@ -558,7 +558,6 @@
           : absD <= fadeStart
           ? 1
           : Math.max(0.08, 1 - (absD - fadeStart) / Math.max(0.1, absLimit - fadeStart));
-      const brightness = Math.max(0.56, 1.06 - absD * 0.16);
 
       card.style.transform =
         "translate3d(0, 0, " +
@@ -569,9 +568,6 @@
         cylinderRadius.toFixed(1) +
         "px)";
       card.style.opacity = opacity.toFixed(3);
-      card.style.filter = prefersReducedMotion
-        ? ""
-        : "brightness(" + brightness.toFixed(3) + ")";
       card.style.zIndex = String(Math.round(100 - absD * 10));
       card.style.pointerEvents = absD > absLimit - 0.05 ? "none" : "auto";
     });
