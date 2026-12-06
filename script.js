@@ -1,6 +1,11 @@
 (function () {
   "use strict";
 
+  const prefersReducedMotion = Boolean(
+    window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
   const PROJECTS = {
     "ai-video": {
       kicker: "LIVE APP • CASE STUDY",
@@ -202,7 +207,7 @@
 
   // 2. Subtle Eye Pupil Tracking
   const pupils = document.querySelectorAll(".pupil");
-  if (pupils.length && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (pupils.length && !prefersReducedMotion) {
     document.addEventListener("mousemove", function (event) {
       const x = ((event.clientX / window.innerWidth) - 0.5) * 3;
       const y = ((event.clientY / window.innerHeight) - 0.5) * 4;
@@ -400,10 +405,6 @@
   let cylInitialized = false;
   let userToggledGrid = false;
   let isGridMode = false;
-
-  const prefersReducedMotionQuery =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function setCardFocusable(card, focusable) {
     if (!card) return;
@@ -767,9 +768,6 @@
   }
 
   // 7. Smooth Scroll Progress, Reveals, Focus Spotlight, Hero Glide & 3D Work Cylinder
-  const prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const progressBar = document.getElementById("scroll-progress");
   const heroWrap = document.getElementById("hero-figure-wrap");
   const focusSection = document.getElementById("focus");
@@ -1008,7 +1006,7 @@
       closeDrawer();
     }
     if (!userToggledGrid) {
-      const shouldBeGrid = prefersReducedMotionQuery || window.innerWidth <= 680;
+      const shouldBeGrid = prefersReducedMotion || window.innerWidth <= 680;
       if (shouldBeGrid !== isGridMode) {
         applyWorkGridMode(shouldBeGrid);
       }
@@ -1018,7 +1016,7 @@
   }
 
   setActiveSpotlight(0);
-  applyWorkGridMode(prefersReducedMotionQuery || window.innerWidth <= 680);
+  applyWorkGridMode(prefersReducedMotion || window.innerWidth <= 680);
   measureCarouselLayout();
   updateScrollEffects();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
