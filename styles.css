@@ -1073,6 +1073,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin: auto 0;
 }
 
 .movie-query {
@@ -1141,6 +1142,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  margin: auto 0;
 }
 
 .cluster-pill {
@@ -2113,12 +2115,23 @@ button:focus-visible {
 }
 
 @media (max-width: 680px) {
+  #work .work-view-toggle {
+    display: none;
+  }
+
   .work-section.work-grid-mode .cyl-track {
     grid-template-columns: 1fr;
   }
 
   .work-section.work-grid-mode .cyl-card {
-    min-height: 390px;
+    height: auto;
+    min-height: 0;
+    gap: 10px;
+  }
+
+  .work-section.work-grid-mode .poster-visual {
+    flex: 0 0 auto;
+    padding: 10px;
   }
 
   .hero {

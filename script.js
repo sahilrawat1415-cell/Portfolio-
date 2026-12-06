@@ -1005,8 +1005,9 @@
     if (window.innerWidth > 1000) {
       closeDrawer();
     }
-    if (!userToggledGrid) {
-      const shouldBeGrid = prefersReducedMotion || window.innerWidth <= 680;
+    const isPhone = window.innerWidth <= 680;
+    if (isPhone || !userToggledGrid) {
+      const shouldBeGrid = prefersReducedMotion || isPhone;
       if (shouldBeGrid !== isGridMode) {
         applyWorkGridMode(shouldBeGrid);
       }
