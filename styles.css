@@ -398,7 +398,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   z-index: 5;
 }
 
@@ -419,7 +420,14 @@ button {
 .work-hud-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.work-view-toggle {
+  padding: 6px 13px;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
 .cyl-counter {
@@ -534,6 +542,62 @@ button {
 .cyl-card:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
+}
+
+/* Grid View Mode (All 7 Projects Visible Without Scroll-Jacking) */
+.work-section.work-grid-mode .work-carousel-runway {
+  height: auto;
+}
+
+.work-section.work-grid-mode .work-carousel-sticky {
+  position: static;
+  height: auto;
+  min-height: 0;
+  padding: 26px var(--gutter) 72px;
+  gap: 22px;
+  overflow: visible;
+}
+
+.work-section.work-grid-mode .cyl-stage {
+  perspective: none;
+  min-height: 0;
+  pointer-events: auto;
+  display: block;
+}
+
+.work-section.work-grid-mode .cyl-stage::before,
+.work-section.work-grid-mode .cyl-stage::after {
+  display: none;
+}
+
+.work-section.work-grid-mode .cyl-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  height: auto;
+  transform-style: flat;
+  align-items: stretch;
+  pointer-events: auto;
+}
+
+.work-section.work-grid-mode .cyl-card {
+  position: relative;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  width: auto;
+  height: 100%;
+  min-height: 410px;
+  box-shadow: none;
+  will-change: auto;
+}
+
+.work-section.work-grid-mode .cyl-arrows,
+.work-section.work-grid-mode .cyl-dots,
+.work-section.work-grid-mode .cyl-counter,
+.work-section.work-grid-mode .cyl-spotlight {
+  display: none;
 }
 
 /* Vivid Poster Wall Theme Gradients (Matching Curved Festival Poster Aesthetic) */
@@ -1864,6 +1928,10 @@ button {
    ========================================================================== */
 
 @media (max-width: 1080px) {
+  .work-section.work-grid-mode .cyl-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -1969,6 +2037,14 @@ button {
 }
 
 @media (max-width: 680px) {
+  .work-section.work-grid-mode .cyl-track {
+    grid-template-columns: 1fr;
+  }
+
+  .work-section.work-grid-mode .cyl-card {
+    min-height: 390px;
+  }
+
   .hero {
     min-height: calc(100svh - 62px);
     padding: 10px var(--gutter) 20px;
@@ -2079,7 +2155,8 @@ button {
   .tile-pill,
   .cyl-dot,
   .cyl-arrow-btn,
-  .copy-chip {
+  .copy-chip,
+  .work-view-toggle {
     min-height: 36px;
     display: inline-flex;
     align-items: center;

@@ -329,9 +329,12 @@
     document.body.style.overflow = "";
   }
 
+  const workSection = document.getElementById("work");
   const workCards = Array.prototype.slice.call(document.querySelectorAll(".cyl-card"));
   const cylDots = Array.prototype.slice.call(document.querySelectorAll(".cyl-dot"));
   const workRunway = document.getElementById("work-runway");
+  const workHudHint = document.getElementById("work-hud-hint");
+  const workViewToggle = document.getElementById("work-view-toggle");
   const cylStage = document.getElementById("cyl-stage");
   const cylCounter = document.getElementById("cyl-counter");
   const cylSpotTitle = document.getElementById("cyl-spot-title");
@@ -344,6 +347,43 @@
   let targetCyl = 0;
   let cylRafId = 0;
   let cylInitialized = false;
+  let userToggledGrid = false;
+  let isGridMode = false;
+
+  const prefersReducedMotionQuery =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyWorkGridMode(gridOn) {
+    isGridMode = Boolean(gridOn);
+    if (workSection) {
+      workSection.classList.toggle("work-grid-mode", isGridMode);
+    }
+    if (workViewToggle) {
+      workViewToggle.setAttribute("aria-pressed", String(isGridMode));
+      workViewToggle.textContent = isGridMode ? "3D carousel view" : "Show all projects";
+    }
+    if (workHudHint) {
+      workHudHint.textContent = isGridMode
+        ? "All 7 projects \u2022 Inspect Case Study for architecture & metrics"
+        : "Scroll to rotate 3D gallery \u2022 Click center poster for case study";
+    }
+    if (isGridMode) {
+      if (cylRafId) {
+        window.cancelAnimationFrame(cylRafId);
+        cylRafId = 0;
+      }
+      workCards.forEach(function (card) {
+        card.style.transform = "";
+        card.style.opacity = "";
+        card.style.visibility = "";
+        card.style.zIndex = "";
+        card.style.pointerEvents = "";
+      });
+    } else {
+      cylInitialized = false;
+    }
+  }
 
   function setActiveSpotlight(idx) {
     activeCylIdx = idx;
@@ -458,24 +498,35 @@
     });
 
     tile.addEventListener("click", function () {
-      if (idx !== activeCylIdx) {
-        scrollToCylIndex(idx);
-      } else {
+      if (isGridMode || idx === activeCylIdx) {
         openProjectModal(tile.getAttribute("data-project"));
+      } else {
+        scrollToCylIndex(idx);
       }
     });
 
     tile.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        if (idx !== activeCylIdx) {
-          scrollToCylIndex(idx);
-        } else {
+        if (isGridMode || idx === activeCylIdx) {
           openProjectModal(tile.getAttribute("data-project"));
+        } else {
+          scrollToCylIndex(idx);
         }
       }
     });
   });
+
+  if (workViewToggle) {
+    workViewToggle.addEventListener("click", function () {
+      userToggledGrid = true;
+      applyWorkGridMode(!isGridMode);
+      measureCarouselLayout();
+      if (!isGridMode) {
+        updateScrollEffects();
+      }
+    });
+  }
 
   cylDots.forEach(function (dot) {
     dot.addEventListener("click", function () {
@@ -509,7 +560,7 @@
       closeProjectModal();
       return;
     }
-    if ((modal && !modal.hidden) || !workRunway) return;
+    if ((modal && !modal.hidden) || !workRunway || isGridMode) return;
     const wr = workRunway.getBoundingClientRect();
     if (wr.top >= window.innerHeight || wr.bottom <= 80) return;
     if (event.key === "ArrowRight" && activeCylIdx < workCards.length - 1) {
@@ -690,7 +741,7 @@
 
   function applyCylinderPose() {
     cylRafId = 0;
-    if (!workCards.length) return;
+    if (!workCards.length || isGridMode) return;
 
     const smoothFactor = cachedIsCompact ? 0.28 : 0.15;
     if (prefersReducedMotion || !cylInitialized) {
@@ -763,7 +814,7 @@
     workSticky.addEventListener(
       "touchend",
       function (event) {
-        if (!event.changedTouches || !event.changedTouches.length) return;
+        if (isGridMode || !event.changedTouches || !event.changedTouches.length) return;
         const dx = event.changedTouches[0].clientX - swipeStartX;
         const dy = event.changedTouches[0].clientY - swipeStartY;
         if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
@@ -784,7 +835,7 @@
       progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
     }
 
-    if (workRunway && workCards.length) {
+    if (workRunway && workCards.length && !isGridMode) {
       const rectTop = workRunway.getBoundingClientRect().top;
       const stickyTop = 62;
       const progress = Math.min(1, Math.max(0, (stickyTop - rectTop) / cachedMaxRun));
@@ -850,11 +901,18 @@
   }
 
   function onResizeLayout() {
+    if (!userToggledGrid) {
+      const shouldBeGrid = prefersReducedMotionQuery || window.innerWidth <= 680;
+      if (shouldBeGrid !== isGridMode) {
+        applyWorkGridMode(shouldBeGrid);
+      }
+    }
     measureCarouselLayout();
     requestScrollUpdate();
   }
 
   setActiveSpotlight(0);
+  applyWorkGridMode(prefersReducedMotionQuery || window.innerWidth <= 680);
   measureCarouselLayout();
   updateScrollEffects();
   window.addEventListener("scroll", requestScrollUpdate, { passive: true });
