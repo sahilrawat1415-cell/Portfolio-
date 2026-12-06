@@ -76,6 +76,24 @@ button:focus-visible {
   top: 16px;
 }
 
+.noscript-banner {
+  margin: 0;
+  padding: 12px var(--gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.noscript-banner p {
+  margin: 0;
+}
+
+.noscript-banner a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ==========================================================================
    Minimalist Topbar (50/50 split alignment)
    ========================================================================== */
