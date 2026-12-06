@@ -411,7 +411,7 @@ button {
 
 .work-hud-hint {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -504,15 +504,15 @@ button {
 
 .cyl-card {
   position: absolute;
-  width: clamp(270px, 23vw, 350px);
-  height: clamp(360px, 54svh, 470px);
+  width: clamp(275px, 24vw, 355px);
+  height: clamp(395px, 56svh, 485px);
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 15px;
+  padding: 13px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   overflow: hidden;
   cursor: pointer;
   outline: none;
@@ -569,9 +569,9 @@ button {
 .poster-badge,
 .poster-tag {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -604,7 +604,7 @@ button {
   flex: 1;
   min-height: 0;
   border-radius: 10px;
-  padding: 12px;
+  padding: 9px 10px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
@@ -625,10 +625,10 @@ button {
 
 .poster-inspect {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #ffffff;
-  opacity: 0.82;
+  opacity: 0.86;
   white-space: nowrap;
 }
 
@@ -666,7 +666,7 @@ button {
 
 .cyl-spot-info span {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -684,7 +684,7 @@ button {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -719,7 +719,7 @@ button {
   pointer-events: auto;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: #f4f4f5;
   border: 1px solid rgba(255, 255, 255, 0.26);
@@ -757,14 +757,14 @@ button {
 .arch-board {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   width: 100%;
 }
 
 .arch-col {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   min-width: 0;
 }
 
@@ -772,17 +772,17 @@ button {
 .arch-endpoints {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
 
 .arch-node {
   background: rgba(9, 18, 15, 0.94);
   border: 1px solid rgba(52, 211, 153, 0.36);
   border-radius: 6px;
-  padding: 7px 9px;
+  padding: 4px 7px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .arch-node-accent {
@@ -792,27 +792,29 @@ button {
 
 .arch-kicker {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
   color: #34d399;
 }
 
 .arch-node strong {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #ffffff;
 }
 
 .arch-node small {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
+  line-height: 1.15;
   color: #bbf7d0;
 }
 
 .arch-node-mini {
-  padding: 6px 8px;
+  padding: 4px 7px;
 }
 
 .arch-connector {
@@ -893,7 +895,7 @@ button {
 
 .agent-node span {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: #93c5fd;
 }
 
@@ -901,23 +903,23 @@ button {
   background: rgba(0, 0, 0, 0.52);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
-  padding: 12px;
+  padding: 10px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .critic-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: #93c5fd;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
 
 .critic-score-card p {
   margin: 3px 0 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #cbd5e1;
 }
 
@@ -956,7 +958,7 @@ button {
 
 .movie-kicker {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: #fca5a5;
 }
 
@@ -968,15 +970,15 @@ button {
 .movie-posters {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .poster-card {
   border-radius: 7px;
   background: linear-gradient(160deg, rgba(220, 38, 38, 0.38), rgba(15, 15, 18, 0.95));
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 10px 8px;
-  min-height: 76px;
+  padding: 8px 6px;
+  min-height: 70px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -984,13 +986,13 @@ button {
 
 .poster-card span {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #fca5a5;
 }
 
 .poster-card small {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #ffffff;
 }
@@ -1004,32 +1006,32 @@ button {
   background: rgba(10, 14, 12, 0.9);
   border: 1px solid rgba(29, 185, 84, 0.35);
   border-radius: 8px;
-  padding: 14px;
+  padding: 11px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .cluster-pill {
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #4ade80;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
 }
 
 .feature-bars {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .f-row {
   display: grid;
-  grid-template-columns: 62px 1fr 34px;
+  grid-template-columns: 64px 1fr 36px;
   align-items: center;
-  gap: 8px;
-  font-size: 0.74rem;
+  gap: 7px;
+  font-size: 0.75rem;
   color: #e4e4e7;
 }
 
@@ -1066,26 +1068,26 @@ button {
 /* 5. Nano-GPT Visual */
 .canvas-nanogpt {
   background: rgba(16, 9, 4, 0.75);
-  gap: 10px;
+  gap: 7px;
 }
 
 .gpt-spec-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .gpt-metric {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(245, 158, 11, 0.28);
   border-radius: 7px;
-  padding: 8px 6px;
+  padding: 6px 5px;
   text-align: center;
 }
 
 .gpt-metric strong {
   display: block;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #fbbf24;
   line-height: 1.1;
@@ -1093,7 +1095,7 @@ button {
 
 .gpt-metric span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   color: #d6d3d1;
   text-transform: uppercase;
 }
@@ -1101,15 +1103,15 @@ button {
 .gpt-matrix {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  padding: 10px;
+  gap: 3px;
+  padding: 7px;
   background: rgba(0, 0, 0, 0.48);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 7px;
 }
 
 .gpt-matrix span {
-  height: 12px;
+  height: 10px;
   border-radius: 2px;
   background: rgba(255, 255, 255, 0.05);
 }
@@ -1133,42 +1135,42 @@ button {
 .canvas-ipl {
   background: rgba(6, 17, 29, 0.78);
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .ipl-head {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  gap: 5px;
 }
 
 .ipl-head > div {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(56, 189, 248, 0.26);
   border-radius: 6px;
-  padding: 8px 6px;
+  padding: 6px 4px;
   text-align: center;
 }
 
 .ipl-head strong {
   display: block;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   color: #38bdf8;
 }
 
 .ipl-head span {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   color: #cbd5e1;
 }
 
 .ipl-bars {
-  height: 92px;
+  height: 82px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: end;
-  gap: 8px;
-  padding: 10px 10px 6px;
+  gap: 5px;
+  padding: 8px 8px 5px;
   background: rgba(0, 0, 0, 0.44);
   border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1200,7 +1202,7 @@ button {
 
 .ipl-bars span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #082f49;
 }
@@ -1215,10 +1217,10 @@ button {
   background: #09090b;
   color: #ffffff;
   border-radius: 8px;
-  padding: 16px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
 }
 
@@ -1231,13 +1233,13 @@ button {
 
 .decode-top span {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #a1a1aa;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.05em;
 }
 
 .decode-top strong {
-  font-size: 1.7rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: #d4ff00;
@@ -1252,7 +1254,7 @@ button {
 
 .decode-tags span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   padding: 4px 8px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.08);
@@ -1295,7 +1297,7 @@ button {
 
 .section-marker-muted {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   letter-spacing: 0.04em;
 }
@@ -1356,9 +1358,9 @@ button {
 
 .art-mono {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .art-big {
@@ -1370,7 +1372,7 @@ button {
 
 .art-arrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -1505,7 +1507,7 @@ button {
 
 .copy-chip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   padding: 5px 11px;
   border-radius: 999px;
@@ -1617,8 +1619,8 @@ button {
   gap: 16px;
   flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.07em;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
   color: #9ca3af;
   text-transform: uppercase;
 }
@@ -1668,7 +1670,7 @@ button {
 
 .modal-kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #a1a1aa;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1729,8 +1731,8 @@ button {
   display: block;
   margin-top: 3px;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
   color: var(--text-muted);
 }
 
@@ -1758,13 +1760,13 @@ button {
 
 .modal-arch-step small {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
   color: #34d399;
 }
 
 .modal-arch-step strong {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #f4f4f5;
 }
@@ -1778,7 +1780,7 @@ button {
 .modal-cold-note {
   margin: 12px 0 0;
   font-family: var(--font-mono);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   color: #9ca3af;
 }
 
@@ -1812,7 +1814,7 @@ button {
 
 .modal-tags span {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 4px 9px;
   border-radius: 4px;
   border: 1px solid var(--border);
@@ -1891,7 +1893,7 @@ button {
   }
 
   .work-hud-hint {
-    font-size: 0.64rem;
+    font-size: 0.75rem;
   }
 
   .cyl-stage {
@@ -1910,8 +1912,8 @@ button {
 
   .cyl-card {
     position: absolute;
-    width: min(74vw, 310px);
-    height: clamp(330px, 50svh, 430px);
+    width: min(76vw, 315px);
+    height: clamp(360px, 53svh, 450px);
     box-shadow: none;
     will-change: transform;
     touch-action: pan-y;
@@ -1990,8 +1992,8 @@ button {
   }
 
   .cyl-card {
-    padding: 12px;
-    gap: 7px;
+    padding: 10px 11px;
+    gap: 6px;
   }
 
   .poster-head .tile-title {
@@ -1999,28 +2001,28 @@ button {
   }
 
   .poster-head .tile-sub {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
 
   .poster-visual {
-    padding: 9px;
+    padding: 7px 8px;
   }
 
   .arch-node {
-    padding: 5px 7px;
+    padding: 3px 6px;
   }
 
   .arch-node strong {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   .arch-kicker {
-    font-size: 0.52rem;
+    font-size: 0.75rem;
   }
 
   .cyl-spot-actions .tile-pill {
     padding: 6px 12px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .editorial-section {
@@ -2039,9 +2041,9 @@ button {
   }
 
   .cyl-card {
-    width: min(76vw, 305px);
-    height: clamp(325px, 49svh, 410px);
-    padding: 11px;
+    width: min(80vw, 315px);
+    height: clamp(360px, 53svh, 440px);
+    padding: 10px;
   }
 
   .critic-score {
@@ -2049,8 +2051,8 @@ button {
   }
 
   .poster-card {
-    padding: 8px 6px;
-    min-height: 64px;
+    padding: 7px 5px;
+    min-height: 62px;
   }
 
   .ipl-bars {
@@ -2063,13 +2065,29 @@ button {
 
   .cyl-dot {
     padding: 5px 9px;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .micro-bar {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+  }
+}
+
+@media (pointer: coarse) {
+  .tile-pill,
+  .cyl-dot,
+  .cyl-arrow-btn,
+  .copy-chip {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cyl-arrow-btn {
+    min-width: 36px;
   }
 }
 
