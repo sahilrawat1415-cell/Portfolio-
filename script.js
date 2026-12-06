@@ -999,6 +999,9 @@
   }
 
   function onResizeLayout() {
+    if (window.innerWidth > 1000) {
+      closeDrawer();
+    }
     if (!userToggledGrid) {
       const shouldBeGrid = prefersReducedMotionQuery || window.innerWidth <= 680;
       if (shouldBeGrid !== isGridMode) {
