@@ -213,7 +213,10 @@
   }
 
   // 3. Project Case Study Modal
+  const topbarEl = document.querySelector(".topbar");
+  const mainEl = document.querySelector("main");
   const modal = document.getElementById("project-modal");
+  const modalPanel = modal ? modal.querySelector(".modal-panel") : null;
   const modalClose = document.getElementById("modal-close");
   const modalKicker = document.getElementById("modal-kicker");
   const modalTitle = document.getElementById("modal-title");
@@ -225,6 +228,33 @@
   const modalTags = document.getElementById("modal-tags");
   const modalActions = document.getElementById("modal-actions");
   const modalColdNote = document.getElementById("modal-cold-note");
+  let lastFocusedBeforeModal = null;
+
+  function setBackgroundInert(isModalOpen) {
+    [topbarEl, mainEl].forEach(function (el) {
+      if (!el) return;
+      if (isModalOpen) {
+        el.setAttribute("aria-hidden", "true");
+        if ("inert" in el) el.inert = true;
+      } else {
+        el.removeAttribute("aria-hidden");
+        if ("inert" in el) el.inert = false;
+      }
+    });
+  }
+
+  function getModalFocusableElements() {
+    if (!modalPanel) return [];
+    return Array.prototype.slice
+      .call(
+        modalPanel.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      )
+      .filter(function (el) {
+        return !el.hidden && (el.offsetParent !== null || el === document.activeElement);
+      });
+  }
 
   function openProjectModal(key) {
     const data = PROJECTS[key];
@@ -308,9 +338,18 @@
       }
     }
 
+    lastFocusedBeforeModal =
+      document.activeElement && typeof document.activeElement.focus === "function"
+        ? document.activeElement
+        : null;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
-    modalClose.focus();
+    setBackgroundInert(true);
+    if (modalClose) {
+      modalClose.focus();
+    } else if (modalPanel) {
+      modalPanel.focus();
+    }
   }
 
   function createModalLink(label, href, primary) {
@@ -327,6 +366,17 @@
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     document.body.style.overflow = "";
+    setBackgroundInert(false);
+    if (
+      lastFocusedBeforeModal &&
+      lastFocusedBeforeModal.isConnected &&
+      typeof lastFocusedBeforeModal.focus === "function"
+    ) {
+      try {
+        lastFocusedBeforeModal.focus();
+      } catch (e) {}
+    }
+    lastFocusedBeforeModal = null;
   }
 
   const workSection = document.getElementById("work");
@@ -354,6 +404,20 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function setCardFocusable(card, focusable) {
+    if (!card) return;
+    if ("inert" in card) {
+      card.inert = !focusable;
+    }
+    card.querySelectorAll("a, button").forEach(function (el) {
+      if (focusable) {
+        el.removeAttribute("tabindex");
+      } else {
+        el.setAttribute("tabindex", "-1");
+      }
+    });
+  }
+
   function applyWorkGridMode(gridOn) {
     isGridMode = Boolean(gridOn);
     if (workSection) {
@@ -379,6 +443,7 @@
         card.style.visibility = "";
         card.style.zIndex = "";
         card.style.pointerEvents = "";
+        setCardFocusable(card, true);
       });
     } else {
       cylInitialized = false;
@@ -497,22 +562,20 @@
       });
     });
 
-    tile.addEventListener("click", function () {
+    const inspectBtn = tile.querySelector("button.poster-inspect");
+    if (inspectBtn) {
+      inspectBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        openProjectModal(tile.getAttribute("data-project"));
+      });
+    }
+
+    tile.addEventListener("click", function (event) {
+      if (event.target.closest("a, button")) return;
       if (isGridMode || idx === activeCylIdx) {
         openProjectModal(tile.getAttribute("data-project"));
       } else {
         scrollToCylIndex(idx);
-      }
-    });
-
-    tile.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        if (isGridMode || idx === activeCylIdx) {
-          openProjectModal(tile.getAttribute("data-project"));
-        } else {
-          scrollToCylIndex(idx);
-        }
       }
     });
   });
@@ -555,8 +618,36 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    if (modal && !modal.hidden && event.key === "Tab") {
+      const focusables = getModalFocusableElements();
+      if (!focusables.length) {
+        event.preventDefault();
+        if (modalPanel) modalPanel.focus();
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !modalPanel.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !modalPanel.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+
     if (event.key === "Escape") {
+      const drawerWasFocused =
+        mobileDrawer &&
+        !mobileDrawer.hidden &&
+        mobileDrawer.contains(document.activeElement);
       closeDrawer();
+      if (drawerWasFocused && mobileTrigger) {
+        mobileTrigger.focus();
+      }
       closeProjectModal();
       return;
     }
@@ -644,7 +735,7 @@
   setInterval(updateClock, 1000);
 
   // 6. Scroll Spy
-  const navLinks = document.querySelectorAll(".topbar-nav a");
+  const navLinks = document.querySelectorAll(".topbar-nav a, .mobile-drawer a");
   const spyTargets = document.querySelectorAll("section[id], footer[id]");
   if ("IntersectionObserver" in window) {
     const spy = new IntersectionObserver(
@@ -653,7 +744,13 @@
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute("id");
           navLinks.forEach(function (a) {
-            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            const isMatch = a.getAttribute("href") === "#" + id;
+            a.classList.toggle("active", isMatch);
+            if (isMatch) {
+              a.setAttribute("aria-current", "true");
+            } else {
+              a.removeAttribute("aria-current");
+            }
           });
         });
       },
@@ -786,6 +883,7 @@
       card.style.visibility = hidden ? "hidden" : "visible";
       card.style.zIndex = String(Math.round(100 - absD * 10));
       card.style.pointerEvents = absD > cachedAbsLimit - 0.05 ? "none" : "auto";
+      setCardFocusable(card, !hidden);
     });
 
     const nearest = ((Math.round(currentCyl) % total) + total) % total;

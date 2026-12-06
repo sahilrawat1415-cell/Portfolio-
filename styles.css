@@ -8,7 +8,7 @@
   --surface-elevated: #141416;
   --text: #f5f5f5;
   --text-muted: #9ca3af;
-  --text-dim: #52525b;
+  --text-dim: #9ca3af;
   --border: rgba(255, 255, 255, 0.16);
   --border-strong: rgba(255, 255, 255, 0.32);
   --gutter: clamp(16px, 2.2vw, 28px);
@@ -52,6 +52,12 @@ a {
 
 button {
   font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -351,7 +357,7 @@ button {
   font-size: clamp(1.1rem, 1.8vw, 1.55rem);
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: #6b7280;
+  color: #9ca3af;
 }
 
 .hero-word {
@@ -512,7 +518,7 @@ button {
 
 .cyl-card {
   position: absolute;
-  width: clamp(275px, 24vw, 355px);
+  width: clamp(284px, 24vw, 355px);
   height: clamp(395px, 56svh, 485px);
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -537,11 +543,6 @@ button {
   box-shadow:
     0 32px 72px rgba(0, 0, 0, 0.9),
     0 0 0 1px rgba(255, 255, 255, 0.14);
-}
-
-.cyl-card:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
 }
 
 /* Grid View Mode (All 7 Projects Visible Without Scroll-Jacking) */
@@ -683,7 +684,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
   pointer-events: auto;
 }
 
@@ -692,8 +693,19 @@ button {
   font-size: 0.75rem;
   font-weight: 600;
   color: #ffffff;
-  opacity: 0.86;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 2px;
+  cursor: pointer;
+  opacity: 0.95;
   white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease), border-color 0.2s ease;
+}
+
+.poster-inspect:hover {
+  opacity: 1;
+  transform: translateX(2px);
 }
 
 /* Spotlight Bottom Deck + Actions + Dots */
@@ -770,7 +782,7 @@ button {
   z-index: 25;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
   pointer-events: auto;
 }
@@ -788,7 +800,7 @@ button {
   color: #f4f4f5;
   border: 1px solid rgba(255, 255, 255, 0.26);
   background: rgba(0, 0, 0, 0.45);
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
@@ -1593,7 +1605,7 @@ button {
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: 1.25;
-  color: #8b8b96;
+  color: #9ca3af;
 }
 
 .footer-socials-col {
@@ -2156,7 +2168,8 @@ button {
   .cyl-dot,
   .cyl-arrow-btn,
   .copy-chip,
-  .work-view-toggle {
+  .work-view-toggle,
+  .poster-inspect {
     min-height: 36px;
     display: inline-flex;
     align-items: center;
