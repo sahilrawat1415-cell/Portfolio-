@@ -1562,24 +1562,6 @@ button:focus-visible {
   font-weight: 600;
 }
 
-.facts-edu {
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.facts-edu-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
 .fact-btn {
   display: inline-flex;
   align-items: center;
