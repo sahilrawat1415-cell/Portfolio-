@@ -6,7 +6,7 @@
       kicker: "LIVE APP • CASE STUDY",
       title: "AI Video & Meeting Assistant",
       sub: "Multilingual RAG • Groq Whisper-v3, Sarvam AI & ChromaDB",
-      desc: "An enterprise-ready meeting and video intelligence system transcribing English and code-mixed Hinglish recordings, extracting executive insights, and enabling timestamp-grounded Retrieval-Augmented Generation Q&A.",
+      desc: "A meeting and video intelligence system transcribing English and code-mixed Hinglish recordings, extracting executive insights, and enabling timestamp-grounded Retrieval-Augmented Generation Q&A.",
       bullets: [
         "Routes English audio to Groq Whisper-large-v3-turbo and Hinglish audio to Sarvam AI (saaras:v2.5) with segment timestamps.",
         "Stream-segments audio via FFmpeg into lightweight 16kHz mono MP3 chunks and runs concurrent Map-Reduce LLM summarization.",
@@ -390,6 +390,7 @@
   const cylSpotTitle = document.getElementById("cyl-spot-title");
   const cylSpotSub = document.getElementById("cyl-spot-sub");
   const cylSpotActions = document.getElementById("cyl-spot-actions");
+  const cylColdHint = document.getElementById("cyl-cold-hint");
   const prevBtn = document.getElementById("cyl-prev");
   const nextBtn = document.getElementById("cyl-next");
   let activeCylIdx = 0;
@@ -477,6 +478,7 @@
         liveA.target = "_blank";
         liveA.rel = "noopener noreferrer";
         liveA.className = "tile-pill tile-pill-live";
+        liveA.title = "Free-tier hosting: first load may take 15 to 25 seconds";
         liveA.textContent = "Live ↗";
         cylSpotActions.appendChild(liveA);
       }
@@ -506,6 +508,9 @@
         openProjectModal(key);
       });
       cylSpotActions.appendChild(caseBtn);
+    }
+    if (cylColdHint) {
+      cylColdHint.hidden = !(data && data.live);
     }
   }
 

@@ -677,6 +677,20 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.visual-sample-tag {
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.84);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.35);
+}
+
 .poster-foot {
   position: relative;
   z-index: 20;
@@ -721,11 +735,29 @@ button:focus-visible {
   z-index: 15;
 }
 
+.cyl-spot-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
 .cyl-spot-actions {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.cyl-cold-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.cyl-cold-hint[hidden] {
+  display: none;
 }
 
 .cyl-spot-info {
@@ -930,20 +962,21 @@ button:focus-visible {
 /* 2. Research Agent Visual inside Poster Card */
 .canvas-research {
   background: rgba(7, 13, 30, 0.75);
-  gap: 12px;
+  justify-content: space-between;
+  gap: 7px;
 }
 
 .agent-flow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 
 .agent-node {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(147, 197, 253, 0.28);
   border-radius: 7px;
-  padding: 10px 9px;
+  padding: 7px 8px;
   font-size: 0.78rem;
   font-weight: 600;
   color: #f8fafc;
@@ -1014,19 +1047,21 @@ button:focus-visible {
 /* 3. MovieFlix Visual */
 .canvas-movie {
   background: rgba(15, 5, 7, 0.72);
+  justify-content: space-between;
+  gap: 7px;
 }
 
 .movie-ui {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .movie-query {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(239, 68, 68, 0.34);
   border-radius: 7px;
-  padding: 10px 12px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1076,16 +1111,18 @@ button:focus-visible {
 /* 4. Spotify Visual */
 .canvas-spotify {
   background: rgba(7, 16, 11, 0.76);
+  justify-content: space-between;
+  gap: 7px;
 }
 
 .spotify-ui {
   background: rgba(10, 14, 12, 0.9);
   border: 1px solid rgba(29, 185, 84, 0.35);
   border-radius: 8px;
-  padding: 11px 12px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
 }
 
 .cluster-pill {
@@ -1487,10 +1524,6 @@ button:focus-visible {
   color: var(--text-muted);
 }
 
-.inline-sub {
-  color: #a1a1aa;
-}
-
 /* Facts Bio */
 .facts-prose {
   display: flex;
@@ -1509,6 +1542,24 @@ button:focus-visible {
 .facts-prose strong {
   color: #ffffff;
   font-weight: 600;
+}
+
+.facts-edu {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.facts-edu-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
 .fact-btn {
